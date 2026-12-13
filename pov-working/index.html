@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>POV Working: Bước vào service blueprint và làm thử một ca</title>
+<meta name="description" content="Mỗi dịch vụ ở đây có một service blueprint đầy đủ và một chế độ nhập vai 3D góc nhìn thứ nhất cho từng vai hậu trường. Đọc bảng để hiểu thiết kế, rồi bấm vào một bước để tự tay làm bước đó như người trong ca.">
+<meta property="og:title" content="POV Working">
+<meta property="og:description" content="Bước vào service blueprint và làm thử một ca">
+<meta name="theme-color" content="#171310">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#171310;color:#f6f2ea;font:400 17px/1.6 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:clamp(28px,6vw,72px) clamp(18px,5vw,40px) 48px}
+.eyebrow{margin:0 0 14px;font-size:14px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#f0b48a}
+h1{margin:0;font-size:clamp(2rem,6.2vw,3.6rem);line-height:1.08;letter-spacing:-.02em;font-weight:700;max-width:16ch;text-wrap:balance}
+.lede{margin:20px 0 0;max-width:62ch;color:#e2d9cc;font-size:clamp(1.02rem,2.2vw,1.15rem)}
+.who{margin:10px 0 0;color:#b9ad9d;font-size:16px}
+.how{list-style:none;margin:36px 0 0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));counter-reset:n}
+.how li{counter-increment:n;padding:16px 18px 18px;border:1px solid rgba(255,255,255,.14);border-radius:14px;font-size:16px;color:#e2d9cc}
+.how li::before{content:counter(n);display:block;margin-bottom:6px;font-size:14px;font-weight:700;color:#ff8a4d}
+.how b{color:#fff;font-weight:600}
+h2.sec{margin:52px 0 16px;font-size:14px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#b9ad9d}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.card{display:block;padding:22px 22px 20px;border-radius:18px;background:#f8f5ef;color:#171310;text-decoration:none;border:1px solid transparent;transition:transform .18s ease,box-shadow .18s ease}
+a.card:hover,a.card:focus-visible{transform:translateY(-2px);box-shadow:0 14px 40px rgba(0,0,0,.45);outline:none;border-color:#ff8a4d}
+.card h2{margin:10px 0 6px;font-size:1.5rem;line-height:1.2;letter-spacing:-.01em}
+.card p{margin:0;font-size:16px;color:#4a433b}
+.card .meta{margin-top:10px;font-weight:600;color:#171310}
+.card .src{margin-top:14px;font-size:16px;color:#6b655d}
+.state{display:inline-block;padding:4px 10px;border-radius:999px;font-size:14px;font-weight:600}
+.state.live{background:#b83f0a;color:#fff}
+.state.soon{background:#e7e0d4;color:#4a433b}
+.roles{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.roles li{padding:4px 10px;border:1px solid #cfc8bb;border-radius:999px;font-size:16px}
+.go{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:16px;padding:0 18px;border-radius:999px;background:#171310;color:#fff;font-size:16px;font-weight:600}
+.card.is-soon{background:transparent;color:#f6f2ea;border:1px dashed rgba(255,255,255,.28)}
+.card.is-soon p{color:#b9ad9d}
+footer{margin-top:56px;padding-top:20px;border-top:1px solid rgba(255,255,255,.14);color:#b9ad9d;font-size:16px}
+footer p{margin:0 0 6px}
+@media (prefers-reduced-motion:reduce){.card{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<p class="eyebrow">POV Working</p>
+<h1>Bước vào service blueprint và làm thử một ca</h1>
+<p class="lede">Mỗi dịch vụ ở đây có một service blueprint đầy đủ và một chế độ nhập vai 3D góc nhìn thứ nhất cho từng vai hậu trường. Đọc bảng để hiểu thiết kế, rồi bấm vào một bước để tự tay làm bước đó như người trong ca.</p>
+<p class="who">Dành cho đội CX và quản lý vận hành.</p>
+<ol class="how">
+<li><b>Đọc blueprint.</b> Bảng gốc giữ nguyên: giai đoạn, làn, điểm chạm, điểm nghẽn.</li>
+<li><b>Chọn vai.</b> Bấm "POV Working · chọn vai" hoặc nút nhập vai ở một bước.</li>
+<li><b>Làm thử ca.</b> Đi lại, thao tác, trả lời khách ngay trong cảnh 3D. Chạy được trên điện thoại.</li>
+</ol>
+<h2 class="sec">Các dịch vụ</h2>
+<div class="grid">
+<a class="card" href="cafe/"><span class="state live">Đang mở</span><h2>Quán cà phê đô thị</h2><p>Quán counter-service, phục vụ tại chỗ và mang đi, giờ cao điểm sáng.</p><p class="meta">5 vai · 46 bước nhập vai</p><ul class="roles" aria-label="Các vai"><li>Barista</li><li>Thu ngân</li><li>Phục vụ</li><li>Bảo vệ</li><li>Quản lý ca</li></ul><span class="go">Mở blueprint và nhập vai <span aria-hidden="true">→</span></span><p class="src">Blueprint gốc: QuangHo0911/service-blueprint-brainstorm (MIT).</p></a>
+<a class="card" href="ca-phe-via-he/"><span class="state live">Đang mở</span><h2>Cà phê vỉa hè</h2><p>Xe đẩy, dù và ghế nhựa trên vỉa hè: pha phin, thu tiền, đón xe tấp vào và giữ lối đi bộ.</p><p class="meta">2 vai · 14 bước nhập vai</p><ul class="roles" aria-label="Các vai"><li>Chủ quán</li><li>Phụ quán</li></ul><span class="go">Mở blueprint và nhập vai <span aria-hidden="true">→</span></span><p class="src">Blueprint bản nháp viết tại bàn, chưa quan sát thực địa. Mọi bước cần kiểm chứng tại một quán thật.</p></a>
+</div>
+<footer>
+<p>Nội dung ca làm việc dựng từ blueprint, chưa phải quan sát thực địa. Mỗi tình huống trong ca có ghi nguồn.</p>
+<p>Cảnh 3D, nhân vật và âm thanh là thiết kế gốc, dựng bằng mã, không dùng tài sản của bên thứ ba ngoài three.js (MIT).</p>
+</footer>
+</main>
+</body>
+</html>
