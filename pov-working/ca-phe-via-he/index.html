@@ -7218,6 +7218,19 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       pony: { yh: (af) => tab(YH_TIED, af), T: (af, y) => 0.006 + 0.004 * sstep(0.0, 0.08, y), tail: 1, line: 0.07 },
       ponyFringe: { yh: (af, ph, a) => (af < 0.8 ? 0.035 + 0.0025 * Math.sin(a * 41) : tab(YH_TIED, af)), T: (af, y) => 0.008 + 0.005 * sstep(0.0, 0.08, y), tail: 1, line: 0.04 },
       bun: { yh: (af) => tab(YH_TIED, af), T: (af, y) => 0.006 + 0.004 * sstep(0.0, 0.08, y), bun: [0.075, -0.085, 0.036], line: 0.07 },
+      /* trạng thái tóc ở tiệm tóc: tóc rối chưa cắt, tóc ướt ép sát, tóc phồng sau khi hấp, tóc xoăn sau khi uốn */
+      shag: { yh: (af, ph, a) => tab(YH_MOP, af) + (0.009 * Math.sin(a * 11) + 0.004 * Math.sin(a * 29)) * sstep(1.25, 0.3, af), T: (af, y, ph) => 0.012 + 0.01 * sstep(0.0, 0.08, y) + 0.004 * Math.sin(ph * 17 + y * 90), line: 0.04 },
+      wet: { yh: (af, ph, a) => tab(YH_MOP, af) - 0.012 * sstep(0.9, 0.2, af) - 0.01 * sstep(1.9, 2.6, af) + 0.007 * Math.sin(a * 9) * sstep(1.25, 0.3, af), T: (af, y) => 0.0045 + 0.003 * sstep(0.03, 0.09, y), line: 0.04 },
+      wetShort: { yh: (af) => tab(YH_SHORT, af), T: (af, y) => 0.003 + 0.002 * sstep(0.03, 0.09, y), line: 0.062 },
+      puff: { yh: (af) => tab(YH_MOP, af) + 0.01 * sstep(0.9, 0.2, af), T: (af, y) => 0.022 + 0.016 * sstep(0.0, 0.085, y), line: 0.04 },
+      curl: { yh: (af, ph, a) => tab(YH_MOP, af) + 0.008 * Math.sin(a * 13) * sstep(1.25, 0.3, af), T: (af, y, ph) => 0.015 + 0.01 * sstep(0.0, 0.08, y) + 0.0085 * Math.sin(ph * 15) * Math.sin(y * 150 + ph * 4), line: 0.04 },
+      wetLong: { yh: (af) => (af < 0.86 ? 0.074 - 0.05 * sstep(0.12, 0.8, af) : -1), T: (af, y) => 0.0035 + 0.002 * sstep(0.03, 0.09, y), hang: { y0: 0.0, L: (af) => sstep(0.8, 1.0, af) * lerp(0.135, 0.33, sstep(1.7, 2.3, af)), curl: 0.012, back: 1, wave: 0.0012 }, line: 0.066 },
+      puffLong: { yh: (af) => (af < 0.86 ? 0.074 - 0.05 * sstep(0.12, 0.8, af) : -1), T: (af, y) => 0.02 + 0.014 * sstep(0.0, 0.08, y), hang: { y0: 0.0, L: (af) => sstep(0.8, 1.0, af) * lerp(0.135, 0.3, sstep(1.7, 2.3, af)), curl: -0.02, back: 1, wave: 0.006 }, line: 0.066 },
+      curlLong: { yh: (af) => (af < 0.86 ? 0.074 - 0.05 * sstep(0.12, 0.8, af) : -1), T: (af, y, ph) => 0.014 + 0.009 * sstep(0.0, 0.08, y) + 0.005 * Math.sin(ph * 15) * Math.sin(y * 150), hang: { y0: 0.0, L: (af) => sstep(0.8, 1.0, af) * lerp(0.125, 0.25, sstep(1.7, 2.3, af)), curl: -0.012, back: 1, wave: 0.016, wf: 26 }, line: 0.066 },
+      lob: { yh: (af) => (af < 0.86 ? 0.074 - 0.05 * sstep(0.12, 0.8, af) : -1), T: (af, y) => (0.012 + 0.009 * sstep(0.0, 0.08, y)) * (1 - 0.5 * Math.exp(-Math.pow(af / 0.09, 2)) * sstep(0.05, 0.085, y)), hang: { y0: 0.0, L: (af) => sstep(0.8, 1.0, af) * lerp(0.13, 0.17, sstep(1.7, 2.3, af)), curl: 0.012 }, line: 0.066 },
+      wetLob: { yh: (af) => (af < 0.86 ? 0.074 - 0.05 * sstep(0.12, 0.8, af) : -1), T: (af, y) => 0.0035 + 0.002 * sstep(0.03, 0.09, y), hang: { y0: 0.0, L: (af) => sstep(0.8, 1.0, af) * lerp(0.13, 0.175, sstep(1.7, 2.3, af)), curl: 0.016, wave: 0.0012 }, line: 0.066 },
+      puffLob: { yh: (af) => (af < 0.86 ? 0.074 - 0.05 * sstep(0.12, 0.8, af) : -1), T: (af, y) => 0.021 + 0.015 * sstep(0.0, 0.08, y), hang: { y0: 0.0, L: (af) => sstep(0.8, 1.0, af) * lerp(0.125, 0.165, sstep(1.7, 2.3, af)), curl: -0.03, wave: 0.007 }, line: 0.066 },
+      curlLob: { yh: (af) => (af < 0.86 ? 0.074 - 0.05 * sstep(0.12, 0.8, af) : -1), T: (af, y, ph) => 0.017 + 0.009 * sstep(0.0, 0.08, y) + 0.0085 * Math.sin(ph * 13) * Math.sin(y * 130), hang: { y0: 0.0, L: (af) => sstep(0.8, 1.0, af) * lerp(0.11, 0.14, sstep(1.7, 2.3, af)), curl: -0.026, wave: 0.026, wf: 30 }, line: 0.066 },
       bunLow: { yh: (af) => tab(YH_TIED, af), T: (af, y) => 0.006 + 0.003 * sstep(0.0, 0.08, y), bun: [-0.02, -0.105, 0.034], line: 0.07 },
     };
     const SK_C = [0, 0.012, -0.008];
@@ -7256,7 +7269,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
         if (L <= 0.002) { P.x = base.x; P.y = base.y; P.z = base.z; return; }
         const hl = Math.hypot(base.x, base.z) || 1;
         const bulge = 0.007 * Math.sin(Math.PI * Math.min(1, t * 1.2)) - H.curl * t * t;
-        const wv = bulge + 0.0035 * Math.sin(a * 21 + t * 3) * t;
+        const wv = bulge + (H.wave || 0.0035) * Math.sin(a * 21 + t * (H.wf || 3)) * t;
         P.x = base.x + (base.x / hl) * wv; P.z = base.z + (base.z / hl) * wv; P.y = yBot - L * t * (1 + 0.05 * Math.sin(a * 13));
         if (H.back) { /* tóc dài: gom ra sau lưng, tránh vai */
           const k = sstep(0.09, 0.16, L * t) * sstep(1.5, 2.1, af);
@@ -7667,7 +7680,14 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       let lid = null;
       lid = add(upperLidGeo, mFace, head, ex, ey, ez, true); lid.rotation.x = -lidOpen; lid.receiveShadow = false;
       if (FACE === "none") { eyes.forEach((e) => (e.visible = false)); lid.visible = false; }
-      add(hairGeo(hairStyle, capped ? (helmet ? 0.001 : 0.04) : 0), mHair, head, 0, 0, 0, !HS[hairStyle].hang && !HS[hairStyle].tail);
+      const hairs = {}; let mWet = null;
+      (hairs[hairStyle] = add(hairGeo(hairStyle, capped ? (helmet ? 0.001 : 0.04) : 0), mHair, head, 0, 0, 0, !HS[hairStyle].hang && !HS[hairStyle].tail)).name = "hair";
+      /* hairAlts: các kiểu tóc khác của cùng một người (tiệm tóc đổi tóc theo từng công đoạn); setHair(kiểu, ướt) bật đúng một kiểu */
+      (o.hairAlts || []).forEach((st) => { if (hairs[st] || !HS[st]) return; const h = add(hairGeo(st, 0), mHair, head, 0, 0, 0, !HS[st].hang && !HS[st].tail); h.name = "hair"; h.visible = false; hairs[st] = h; });
+      const setHair = (st, wet) => {
+        if (wet && !mWet) { mWet = mHair.clone(); mWet.color.multiplyScalar(0.55); mWet.roughness = 0.14; mWet.envMapIntensity = 1.6; if (mWet.bumpMap) mWet.bumpScale = 2.2; }
+        Object.keys(hairs).forEach((k) => { hairs[k].visible = k === st; if (k === st) hairs[k].material = wet ? mWet : mHair; });
+      };
       if (o.cap) add(capGeo, fabricMat(o.cap, "weave", 0.85), head, 0, 0, 0, true);
       if (helmet) add(helmetGeo(1), plainMat(pick([0xe8e4da, 0xb5332b, 0x1d1f24, 0x2f5f9a, 0xd8b23a, 0x3f7d4f]), 0.28), head);
       if (glasses && !LOW) add(glassesGeo(rnd() < 0.5 ? 1 : 0), plainMat(pick([0x15161a, 0x3a2a1c, 0x6a6e76]), 0.35, 0.3), head, 0, 0, 0, true);
@@ -7699,7 +7719,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       });
 
       g.scale.setScalar(S);
-      g.userData.sway = rnd() * 6.3; g.userData.baseY = 0; g.userData.person = true; g.userData.tris = nT; g.userData.info = { fem, role, age, top, bottom, act, idle, hairStyle, bag, helmet, glasses };
+      g.userData.sway = rnd() * 6.3; g.userData.baseY = 0; g.userData.person = true; g.userData.setHair = setHair; g.userData.hairs = hairs; g.userData.head = head; g.userData.tris = nT; g.userData.info = { fem, role, age, top, bottom, act, idle, hairStyle, bag, helmet, glasses };
       const P = {
         g, S, o, sit, fem, act, idle, d, hangX: rr(0.022, 0.036), skirt, pelvis, spine, neck, head, torso, eyes, lid, lidOpen, arms, legs, phoneArm, cupArm,
         ph: [Math.random() * 6.3, Math.random() * 6.3, Math.random() * 6.3, Math.random() * 6.3],
@@ -8691,6 +8711,18 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       g.strokeStyle = "#7f93b4"; g.lineWidth = 4; rrect(g, 264, 690, 224, 80, 18); g.stroke(); txt(g, "Kết thúc lượt", 376, 732, 28, 700, "#c9d6ea", "center");
     }));
 
+    /* máy tính bảng hồ sơ khách của phòng làm tóc riêng: không mang tên tiệm, dùng được cho mọi bản đồ */
+    add("tablet-hoso", mkTablet((g, w, h) => {
+      g.fillStyle = "#f7f2ea"; g.fillRect(0, 0, w, h);
+      g.fillStyle = "#3b2f2a"; g.fillRect(0, 0, w, 118);
+      txt(g, "Hồ sơ khách", 28, 50, 50, 800, "#f7f2ea"); txt(g, "Lịch sử, công thức, lời dặn", 30, 96, 23, 500, "#d9cdbf");
+      g.fillStyle = "#e9dfd2"; rrect(g, 18, 140, 150, 190, 14); g.fill();
+      g.fillStyle = "#d9b99a"; g.beginPath(); g.ellipse(93, 232, 38, 46, 0, 0, 6.3); g.fill(); g.fillStyle = "#2a1a12"; g.beginPath(); g.ellipse(93, 206, 42, 30, 0, PI, 0); g.fill();
+      [["Lần trước", 168], ["Tình trạng tóc", 232], ["Lời dặn", 296]].forEach((r) => { txt(g, r[0], 190, r[1], 22, 700, "#7a675c"); g.fillStyle = "#d9cdbf"; rrect(g, 190, r[1] + 16, 290, 10, 5); g.fill(); });
+      [0, 1, 2, 3].forEach((i) => { const y = 380 + i * 74; g.fillStyle = "#efe6da"; rrect(g, 18, y, w - 36, 62, 12); g.fill(); g.fillStyle = "#cdbfae"; rrect(g, 36, y + 18, 150 + (i * 53) % 120, 10, 5); g.fill(); rrect(g, 36, y + 38, 260 - (i * 37) % 90, 8, 4); g.fill(); });
+      g.fillStyle = "#3b2f2a"; rrect(g, 24, 690, 464, 80, 18); g.fill(); txt(g, "Ghi hồ sơ", 256, 732, 32, 800, "#f7f2ea", "center");
+    }));
+
     /* thẻ nhựa gửi xe: số tự đặt, bo góc, hơi cong */
     add("card", (o) => {
       const W = 0.0856, Hh = 0.054;
@@ -9097,6 +9129,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       pitcher: { R: Object.assign({}, specs.jug.R, { at: [0.19, -0.155, -0.44] }) },
       ashtray: { R: Object.assign(palmUp([0.17, -0.25, -0.41], [0.15, -0.93, -0.33], [0.6, 0.9, 0.7]), { F: [-0.3, 0.32, -0.9] }) },
       "tablet-salon": { R: slabGrip([0.12, -0.16, -0.42], [-0.25, 0.35, 0.9], [0.3, 0.95, 0], [-0.058, -0.0235, -0.112], [0.03, 0.05, 0.05], [0.4, 0.4, 0.4]) },
+      "tablet-hoso": { R: slabGrip([0.12, -0.16, -0.42], [-0.25, 0.35, 0.9], [0.3, 0.95, 0], [-0.058, -0.0235, -0.112], [0.03, 0.05, 0.05], [0.4, 0.4, 0.4]) },
       tablet: { R: slabGrip([0.12, -0.16, -0.42], [-0.25, 0.35, 0.9], [0.3, 0.95, 0], [-0.058, -0.0235, -0.112], [0.03, 0.05, 0.05], [0.4, 0.4, 0.4]) },
       card: { R: pinch([0.15, -0.2, -0.43]) },
       receipt: { R: pinch([0.15, -0.235, -0.43]) },
@@ -14387,8 +14420,8 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     const mkBike = (hex) => { const g = proto.clone(true); const pm = paint0.clone(); pm.color.setHex(hex); g.traverse((o) => { if (o.isMesh && o.material === paint0) o.material = pm; }); root.add(g); return g; };
     const parked = SLOTX.slice(0, 5).map((x, i) => { const g = mkBike([0xeeeae0, 0x1e1e22, 0xa8342a, 0x6f8296, 0x2f6b63][i]); g.position.set(x, 0, ROWZ); g.rotation.set(0, PI, -0.1); return g; });
     const guestBike = mkBike(0xd9a92a), blockBike = mkBike(0x2c4f7a);
-    const rider = mkPerson({ sit: true, armsFwd: true, gender: "m", hairStyle: "mop", age: "young", shirt: 0x6f8aa8, bag: null, helmet: "worn", glasses: false });
-    const walker = mkPerson({ gender: "m", hairStyle: "mop", age: "young", shirt: 0x6f8aa8, bag: null, helmet: "hand", glasses: false, activity: "idle", idle: "hang" });
+    const rider = mkPerson({ sit: true, armsFwd: true, gender: "m", hairStyle: "shag", age: "young", shirt: 0x6f8aa8, bag: null, helmet: "worn", glasses: false });
+    const walker = mkPerson({ gender: "m", hairStyle: "shag", age: "young", shirt: 0x6f8aa8, bag: null, helmet: "hand", glasses: false, activity: "idle", idle: "hang" });
     const CURB = { x: -0.5, z: D + 3.45 };
     let mode = "off", rx = 9;
     const place = () => {
@@ -14466,7 +14499,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     B.rbox(0.05, 0.1, 0.03, 0.008, pl(0x1b1d20, 0.5), DX - 0.25, TOP + 0.05, DZ + 0.26); B.cyl(0.004, 0.004, 0.07, pl(0x1b1d20, 0.5), DX - 0.265, TOP + 0.13, DZ + 0.26, 0, 0, 0, 6);
 
     /* khách đứng trước quầy: bản tóc chưa cắt và bản đã cắt; quản lý ra quầy khi được gọi */
-    const gA = mkPerson({ gender: "m", hairStyle: "mop", age: "young", shirt: 0x6f8aa8, bag: null, glasses: false, activity: "idle", idle: "hang" });
+    const gA = mkPerson({ gender: "m", hairStyle: "shag", age: "young", shirt: 0x6f8aa8, bag: null, glasses: false, activity: "idle", idle: "hang" });
     const gB = mkPerson({ gender: "m", hairStyle: "side", age: "young", shirt: 0xd9c7a8, bag: null, glasses: false, activity: "idle", idle: "hang" });
     [gA, gB].forEach((p) => { p.position.set(DX - 0.2, 0, DZ - 0.85); p.rotation.y = 0; p.visible = false; });
     const mgr = staff["Quản lý cửa hàng"]; const mgrHome = mgr.position.clone();
@@ -14599,10 +14632,14 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     K.mesh(new THREE.PlaneGeometry(0.52, 0.31), new THREE.MeshBasicMaterial({ map: scr, toneMapped: false }), 3.05, 1.45, -D + 0.047, root, { noShadow: true });
 
     /* khách nằm gội: người nằm ngửa, đầu trong bồn */
-    const lying = mkPerson({ gender: "m", hairStyle: "mop", age: "young", shirt: 0xd9c7a8, bag: null, glasses: false, activity: "idle", idle: "hang" });
-    lying.position.set(BX, 0.74, -D + 2.42); lying.rotation.x = -HP; lying.userData.baseY = 0.74;
-    const foam = K.mesh(new THREE.SphereGeometry(0.115, SG(16), SG(10)), K.std({ color: 0xf6f8fa, roughness: 0.9 }), BX, 0.75, -D + 1.07, root, { noShadow: true }); foam.scale.set(1.05, 0.9, 0.8);
-    const faceTowel = K.mesh(new THREE.BoxGeometry(0.17, 0.02, 0.2), m.towel, BX, 0.848, -D + 1.19, root, { noShadow: true });
+    /* hai bản của khách nằm gội: tóc khô rối lúc mới nằm xuống, tóc ướt ép sát từ lúc xả nước */
+    const LO = { gender: "m", age: "young", shirt: 0xd9c7a8, top: "shirt", sleeves: "short", pants: 0x2a3340, build: 0, skin: 0xe0b48f, h: 1, bag: null, glasses: false, helmet: null, cap: null, activity: "idle", idle: "hang" };
+    const lieDown = (p) => { p.position.set(BX, 0.635, -D + 2.42); p.rotation.x = -HP + 0.07; p.userData.baseY = 0.635; p.visible = false; return p; };
+    const lyingDry = lieDown(mkPerson(Object.assign({ hairStyle: "shag" }, LO))), lyingWet = lieDown(ctx.wetHair(mkPerson(Object.assign({ hairStyle: "wet" }, LO))));
+    let lieOn = false, lieWet = false;
+    const showLie = () => { lyingDry.visible = lieOn && !lieWet; lyingWet.visible = lieOn && lieWet; };
+    const foam = (() => { const f = new THREE.Group(), fm = K.std({ color: 0xfbfcfd, roughness: 0.95 }); [[0, 0.83, -0.07, 0.055], [0.05, 0.845, -0.03, 0.048], [-0.05, 0.845, -0.035, 0.05], [0, 0.86, 0.01, 0.045], [0.065, 0.8, -0.075, 0.042], [-0.065, 0.8, -0.08, 0.045], [0.02, 0.87, -0.03, 0.036]].forEach(([x, y, z, r]) => K.mesh(new THREE.SphereGeometry(r, SG(12), SG(8)), fm, BX + x, y, -D + 0.87 + z, f, { noShadow: true })); root.add(f); return f; })();
+    const faceTowel = K.mesh(new THREE.BoxGeometry(0.17, 0.02, 0.2), m.towel, BX + 0.02, 0.872, -D + 1.0, root, { noShadow: true });
     const water = K.mesh(new THREE.CylinderGeometry(0.006, 0.012, 0.2, 8), K.std({ color: 0xcfe8f4, roughness: 0.05, transparent: true, opacity: 0.55 }), BX + 0.08, 0.87, BASZ - 0.02, root, { noShadow: true });
     const usedTowel = K.mesh(new THREE.BoxGeometry(0.34, 0.04, 0.3), K.std({ color: 0xcfc8b8, roughness: 0.95 }), BX, 0.555, -D + 2.4, root, { noShadow: true }); usedTowel.rotation.y = 0.3;
     let wOn = false;
@@ -14630,14 +14667,381 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 
     zones.skinner = { rects: [{ minX: 1.82, maxX: 2.8, minZ: -D + 0.75, maxZ: -0.6 }, { minX: -3.0, maxX: 4.3, minZ: -1.55, maxZ: -0.55 }], spawn: { x: SX, z: SZ, yaw: HP } };
 
-    fx.skGuest = (a) => { lying.visible = a !== "0"; };
+    fx.skGuest = (a) => { lieOn = a !== "0"; lieWet = a === "wet"; showLie(); };
+    fx.skWet = (a) => { lieWet = a !== "0"; showLie(); };
     fx.skFoam = (a) => { foam.visible = a !== "0"; };
     fx.skFaceTowel = (a) => { faceTowel.visible = a !== "0"; };
     fx.skWater = (a) => { wOn = a !== "0" && a !== false; water.visible = wOn; };
     fx.skUsed = (a) => { usedTowel.visible = a !== "0"; };
     fx.skScreen = (a) => drawScr(a || "busy");
-    resets.push(() => { lying.visible = false; foam.visible = false; faceTowel.visible = false; water.visible = false; wOn = false; usedTowel.visible = false; drawScr("busy"); });
-    lying.visible = foam.visible = faceTowel.visible = water.visible = usedTowel.visible = false;
+    resets.push(() => { lieOn = lieWet = false; showLie(); foam.visible = false; faceTowel.visible = false; water.visible = false; wOn = false; usedTowel.visible = false; drawScr("busy"); });
+    foam.visible = faceTowel.visible = water.visible = usedTowel.visible = false;
+  });
+})();
+
+</script>
+<script type="text/plain" data-povw-src="venue-salon-studio">
+/* POV Working 3D: một căn phòng làm tóc riêng, dựng trên kit "salon" cho hai bản đồ:
+ *   map "phongrieng": Phòng riêng của Kéo Bạc, một stylist làm trọn lượt cho một khách (đón, tư vấn, gội, cắt, khăn nóng, cạo, tạo kiểu).
+ *   map "nu":         một góc salon tóc nữ Hiên Tơ (thương hiệu hư cấu): chẩn đoán, cắt, hấp phục hồi, quấn ống, uốn, sấy.
+ * Chỉ dựng khi pov.venue.map là một trong hai tên trên; khi đó phần tiệm chính được ẩn đi (ctx.solo).
+ * Gương của ghế là gương thật: mọi thứ trong phòng được dựng hai lần, bản thứ hai nằm trong một nhóm lật qua mặt gương (MG),
+ * nên tóc ướt, ống uốn, khăn nóng hay chụp hấp đều hiện đúng trong gương.
+ * Tóc của khách đổi theo công đoạn qua person.userData.setHair (people.js, hairAlts). Trạm có tiền tố sd-.
+ */
+(function () {
+  "use strict";
+  const POV3D = (window.POV3D = window.POV3D || {});
+  POV3D.venueExt = POV3D.venueExt || {};
+  (POV3D.venueExt.salon = POV3D.venueExt.salon || []).push(function (ctx) {
+    const map = ctx.opts && ctx.opts.map;
+    if (map !== "phongrieng" && map !== "nu") return;
+    const NU = map === "nu";
+    const { K, THREE, V, root, station, anim, fx, zones, resets, m, M, pl, txt, emis, mkPerson, SG, low, SEAT, SHY, key } = ctx;
+    const PI = Math.PI, HP = PI / 2, P = K.paint, TS = K.TS, S2 = Math.min(K.TS, 512);
+    const FONT = '"Be Vietnam Pro", system-ui, "Segoe UI", sans-serif';
+
+    /* ---------- kích thước ---------- */
+    const OX = 0, OZ = -16, RW = 2.3, RD = 2.1, RH = 2.9;
+    const WX = OX - RW, Z0 = OZ - RD, Z1 = OZ + RD, XR = OX + RW;      /* tường gương, tường sau, tường cửa, tường phải */
+    const CX = WX + 1.3, MZ = OZ - 0.3, SHX = WX + 0.17;                /* ghế, kệ dưới gương */
+    const MXm = WX + 0.03, MIRW = NU ? 1.02 : 0.9, MIRY0 = 0.98, MIRY1 = 2.46;
+    const BX = OX + 1.25, BASZ = Z0 + 0.87;                             /* giường gội, tâm bồn */
+    const AISLE = { x: CX + 0.8, z: MZ }, SIDE = { x: CX - 0.45, z: MZ + 0.62 }, SIDE2 = { x: CX - 0.45, z: MZ - 0.62 };
+    const RSTAND = { x: CX + 0.1, z: MZ + 0.66 }, LSTAND = { x: CX + 0.1, z: MZ - 0.66 }, WASH = { x: BX - 0.66, z: Z0 + 1.05 }, MID = { x: OX + 0.6, z: OZ + 0.9 };
+
+    const G = new THREE.Group(), MG = new THREE.Group();
+    root.add(G); G.add(MG); ctx.solo = G;
+    MG.position.x = 2 * MXm; MG.scale.x = -1;
+    const pair = (fn) => [fn(G, 0), fn(MG, 1)];
+    const show = (ps, on) => ps.forEach((o) => { if (o) o.visible = !!on; });
+
+    /* ---------- vật liệu theo bản đồ ---------- */
+    const mt = NU ? {
+      floor: K.pbr(P.wood(TS, "#cfae84", "#9a7448"), { roughness: 0.42 }, { tri: 1.3, bump: 0.4 }),
+      wallA: K.pbr(P.plaster(TS, "#e7dccf"), { roughness: 0.92 }, { tri: 2.4, bump: 0.6 }),
+      wallB: K.pbr(P.plaster(S2, "#9cad98"), { roughness: 0.9 }, { tri: 2.2, bump: 0.6 }),
+      ceil: K.pbr(P.plaster(S2, "#e4ddd2"), { roughness: 0.95 }, { tri: 3, bump: 0.3 }),
+      wood: K.pbr(P.wood(S2, "#c9a06c", "#8f6a40"), { roughness: 0.5 }, { tri: 0.9, bump: 0.5 }),
+      body: K.std({ color: 0xf3eee6, roughness: 0.6 }),
+      leather: K.phys({ color: 0xc9a492, roughness: 0.5, clearcoat: 0.25, clearcoatRoughness: 0.5 }),
+      cape: K.pbr(P.fabric(256, "#e6cfc3"), { roughness: 0.7, side: THREE.DoubleSide }, { tri: 0.1, bump: 0.5 }),
+      accent: 0xb5654a, accentCss: "#b5654a", ink: "#3b2f2a", paper: "#f6efe6", metal: M.brass,
+    } : {
+      floor: K.pbr(P.wood(TS, "#6e4a30", "#35200f"), { roughness: 0.36 }, { tri: 1.3, bump: 0.4 }),
+      wallA: K.pbr(P.plaster(S2, "#26302f"), { roughness: 0.75 }, { tri: 2.2, bump: 0.5, noRough: true }),
+      wallB: m.walnutV,
+      ceil: m.ceil,
+      wood: m.walnut,
+      body: m.carcass,
+      leather: m.leather,
+      cape: m.cape,
+      accent: 0x1d2c44, accentCss: "#1d2c44", ink: "#ecebe7", paper: "#1d2c44", metal: M.brass,
+    };
+    mt.wallC = NU ? mt.wallA : m.cream;
+    const aoMat = m.ao;
+
+    /* ---------- hình tĩnh: dựng một lần cho phòng thật, một lần cho phòng trong gương ---------- */
+    const priceBoard = NU
+      ? txt(560, 700, "#f6efe6", [{ text: "HIÊN TƠ", x: 280, y: 70, size: 58, weight: 600, color: "#b5654a", align: "center" }, { text: "Uốn · giá trọn gói theo độ dài", x: 280, y: 130, size: 26, weight: 600, color: "#3b2f2a", align: "center" },
+        { text: "S  ·  tới vai", x: 60, y: 230, size: 30, weight: 600, color: "#3b2f2a" }, { text: "M  ·  tới ngang ngực", x: 60, y: 300, size: 30, weight: 600, color: "#3b2f2a" }, { text: "L  ·  qua ngực", x: 60, y: 370, size: 30, weight: 600, color: "#3b2f2a" },
+        { text: "Giá đã gồm gội, cắt tạo dáng,", x: 60, y: 470, size: 24, weight: 500, color: "#6b5a50" }, { text: "hấp phục hồi và sấy.", x: 60, y: 506, size: 24, weight: 500, color: "#6b5a50" },
+        { text: "Chốt trên phiếu trước khi gội.", x: 60, y: 580, size: 26, weight: 700, color: "#b5654a" }, { text: "Sửa nếp miễn phí trong 7 ngày.", x: 60, y: 624, size: 26, weight: 700, color: "#b5654a" }])
+      : txt(560, 700, "#1d2c44", [{ text: "KÉO BẠC", x: 280, y: 66, size: 54, weight: 800, color: "#c9ced3", align: "center" }, { text: "PHÒNG RIÊNG", x: 280, y: 122, size: 30, weight: 600, color: "#d8b98a", align: "center" },
+        { text: "60 phút", x: 60, y: 220, size: 36, weight: 800, color: "#ecebe7" }, { text: "Tư vấn, gội, cắt, khăn nóng, cạo, tạo kiểu", x: 60, y: 264, size: 21, weight: 500, color: "#aab3c0" },
+        { text: "90 phút", x: 60, y: 350, size: 36, weight: 800, color: "#ecebe7" }, { text: "Thêm chăm sóc da đầu và bóp vai gáy", x: 60, y: 394, size: 21, weight: 500, color: "#aab3c0" },
+        { text: "Một stylist làm trọn lượt.", x: 60, y: 500, size: 26, weight: 700, color: "#d8b98a" }, { text: "Giá trọn gói, đã gồm đồ uống.", x: 60, y: 544, size: 26, weight: 700, color: "#d8b98a" }, { text: "Trong phòng không có đồng hồ đếm ngược.", x: 60, y: 620, size: 22, weight: 500, color: "#aab3c0" }]);
+    const artTex = NU ? txt(400, 520, "#efe6da", [], { post: (g) => { [["#b5654a", 200, 330, 150], ["#d9a58c", 200, 350, 105], ["#a9b8a4", 200, 370, 62]].forEach(([c, x, y, r]) => { g.fillStyle = c; g.beginPath(); g.arc(x, y, r, PI, 0); g.rect(x - r, y, r * 2, 150); g.fill(); }); g.fillStyle = "#e9c46a"; g.beginPath(); g.arc(310, 110, 44, 0, 6.3); g.fill(); } }) : null;
+    const winTex = NU ? K.canvasTex(512, 512, (g, w, h) => {
+      const sky = g.createLinearGradient(0, 0, 0, h); sky.addColorStop(0, "#bfe0f2"); sky.addColorStop(0.6, "#eef5f2"); sky.addColorStop(1, "#f6efe0"); g.fillStyle = sky; g.fillRect(0, 0, w, h);
+      [[40, 300, 120, "#e9dccb"], [170, 250, 150, "#dfe6e0"], [330, 320, 180, "#efd9c8"]].forEach(([x, y, bw, c]) => { g.fillStyle = c; g.fillRect(x, y, bw, h - y); g.fillStyle = "rgba(90,110,120,.35)"; for (let yy = y + 20; yy < h - 30; yy += 46) for (let xx = x + 14; xx < x + bw - 24; xx += 36) g.fillRect(xx, yy, 18, 26); });
+      for (let i = 0; i < 60; i++) { g.fillStyle = ["#6f9a6a", "#86ad78", "#5c8a5c"][i % 3]; g.beginPath(); g.arc(20 + (i * 37) % 480, 430 + (i * 13) % 60, 22 + (i % 5) * 5, 0, 6.3); g.fill(); }
+    }) : null;
+
+    const build = (b, mir) => {
+      const NS = { noShadow: true };
+      /* vỏ phòng */
+      b.geo(new THREE.PlaneGeometry(RW * 2, RD * 2), mt.floor, OX, 0, OZ, -HP, 0, 0, 1, 1, 1, NS);
+      b.geo(new THREE.PlaneGeometry(RW * 2, RD * 2), mt.ceil, OX, RH, OZ, HP, 0, 0, 1, 1, 1, NS);
+      b.geo(new THREE.PlaneGeometry(RW * 2, RH), mt.wallB, OX, RH / 2, Z0, 0, 0, 0, 1, 1, 1, NS);
+      b.geo(new THREE.PlaneGeometry(RD * 2, RH), mt.wallC, XR, RH / 2, OZ, 0, -HP, 0, 1, 1, 1, NS);
+      b.geo(new THREE.PlaneGeometry(RW * 2, RH), mt.wallC, OX, RH / 2, Z1, 0, PI, 0, 1, 1, 1, NS);
+      if (!mir) {
+        const wl = (z0, z1, y0, y1) => b.geo(new THREE.PlaneGeometry(z1 - z0, y1 - y0), mt.wallA, WX, (y0 + y1) / 2, (z0 + z1) / 2, 0, HP, 0, 1, 1, 1, NS);
+        wl(Z0, MZ - MIRW / 2, 0, RH); wl(MZ + MIRW / 2, Z1, 0, RH); wl(MZ - MIRW / 2, MZ + MIRW / 2, 0, MIRY0); wl(MZ - MIRW / 2, MZ + MIRW / 2, MIRY1, RH);
+        /* khung gương, đèn dọc hai bên */
+        [-MIRW / 2 - 0.02, MIRW / 2 + 0.02].forEach((dz) => b.rbox(0.03, MIRY1 - MIRY0 + 0.08, 0.04, 0.008, mt.metal, WX + 0.02, (MIRY0 + MIRY1) / 2, MZ + dz, 0, 0, 0, NS));
+        [MIRY0 - 0.02, MIRY1 + 0.02].forEach((y) => b.rbox(0.03, 0.04, MIRW + 0.08, 0.008, mt.metal, WX + 0.02, y, MZ, 0, 0, 0, NS));
+        [-MIRW / 2 - 0.12, MIRW / 2 + 0.12].forEach((dz) => { b.rbox(0.035, 1.4, 0.05, 0.01, m.frame, WX + 0.03, 1.72, MZ + dz, 0, 0, 0, NS); b.rbox(0.012, 1.34, 0.028, 0.004, m.led, WX + 0.052, 1.72, MZ + dz, 0, 0, 0, NS); });
+        [MZ - MIRW / 2, MZ + MIRW / 2].forEach((z) => b.box(0.06, MIRY1 - MIRY0, 0.004, M.blackMatte, WX - 0.03, (MIRY0 + MIRY1) / 2, z));
+        b.cyl(0.008, 0.008, 0.06, mt.metal, WX + 0.04, 1.68, MZ - 0.78, 0, 0, HP, 8); b.sph(0.014, mt.metal, WX + 0.075, 1.68, MZ - 0.78);
+        b.rbox(0.03, 0.15, 0.27, 0.008, pl(0x16181b, 0.3), WX + 0.02, 2.08, MZ + 0.82, 0, 0, 0, NS);
+      }
+      b.rbox(0.03, 0.1, RD * 2, 0.006, mt.wood, XR - 0.02, 0.05, OZ);
+      [-1.4, 0.2].forEach((x) => b.rbox(0.035, 0.03, RD * 2 - 0.5, 0.004, m.frame, OX + x, RH - 0.05, OZ, 0, 0, 0, NS));
+      [[CX + 1.0, MZ + 0.5], [OX + 0.2, Z0 + 1.3], [OX + 0.2, OZ + 1.1]].forEach(([x, z]) => { b.cyl(0.045, 0.04, 0.11, m.frame, x, RH - 0.12, z, 0, 0, 0, 16, NS); b.cyl(0.036, 0.036, 0.004, m.led, x, RH - 0.177, z, 0, 0, 0, 14, NS); });
+      /* ghế, kệ dưới gương, hộc tủ */
+      ctx.chair(MZ, mt.leather, CX, -HP, b, { noHead: true, back: NU ? mt.wood : null });
+      b.rbox(0.32, 0.045, 1.6, 0.01, mt.wood, SHX, SHY - 0.022, MZ);
+      b.rbox(0.28, 0.5, 0.42, 0.012, mt.body, SHX, SHY - 0.3, MZ - 0.45);
+      [0.11, -0.13].forEach((dy) => { b.rbox(0.012, 0.2, 0.38, 0.004, mt.wood, SHX + 0.146, SHY - 0.28 + dy, MZ - 0.45, 0, 0, 0, NS); b.rbox(0.012, 0.012, 0.12, 0.004, mt.metal, SHX + 0.158, SHY - 0.22 + dy, MZ - 0.45, 0, 0, 0, NS); });
+      [-0.72, 0.72].forEach((dz) => b.rbox(0.26, 0.02, 0.03, 0.006, m.frame, SHX, SHY - 0.1, MZ + dz, 0, 0, 0.5, NS));
+      ctx.toolTray(b, SHX + 0.01, MZ + 0.12);
+      ctx.sprayBottle(b, SHX + 0.06, MZ + 0.31, NU ? 0xe6b8a6 : 0x8fb7d6);
+      ctx.jar(b, SHX + 0.07, MZ - 0.36, NU ? 0xb5654a : 0x8a3b2a, 0.038, 0.042); ctx.jar(b, SHX - 0.02, MZ - 0.33, NU ? 0xa9b8a4 : 0x24262a, 0.034, 0.05);
+      { const g = b.at(SHX - 0.04, SHY, MZ - 0.02, 0.3); g.cyl(0.085, 0.085, 0.012, m.frame, 0, 0.14, 0, HP - 0.25, 0, 0, SG(28)); g.cyl(0.078, 0.078, 0.004, m.mirror, 0, 0.142, 0.007, HP - 0.25, 0, 0, SG(28)); g.rbox(0.022, 0.09, 0.014, 0.006, mt.wood, 0, 0.04, -0.02, -0.25, 0, 0); }
+      { const t = b.at(SHX + 0.02, SHY, MZ + 0.5, HP - 0.25); t.rbox(0.1, 0.008, 0.09, 0.004, m.frame, 0, 0.004, -0.03); t.rbox(0.016, 0.12, 0.012, 0.004, m.frame, 0, 0.06, -0.05, -0.3, 0, 0); t.rbox(0.25, 0.178, 0.009, 0.006, pl(0x16181b, 0.3), 0, 0.12, -0.015, -0.3, 0, 0); }
+      { const d = b.at(SHX + 0.16, SHY - 0.12, MZ + 0.7, 0); d.torus(0.05, 0.006, M.chrome, 0.02, 0, 0, HP, 0, 0); d.cyl(0.042, 0.036, 0.16, pl(NU ? 0xe9e2d8 : 0x1b1d20, 0.35), 0.02, 0.03, 0, 0, 0, 0, SG(18)); d.cyl(0.03, 0.042, 0.03, pl(NU ? 0xe9e2d8 : 0x1b1d20, 0.35), 0.02, -0.065, 0, 0, 0, 0, SG(18)); d.rbox(0.034, 0.14, 0.03, 0.012, pl(NU ? 0xe9e2d8 : 0x1b1d20, 0.35), 0.075, 0.06, 0, 0, 0, -0.9); if (NU) d.cyl(0.07, 0.045, 0.06, pl(0x2a2523, 0.5), 0.02, -0.11, 0, 0, 0, 0, SG(18)); }
+      if (NU) { /* thước dây và kẹp chia tóc */
+        b.cyl(0.03, 0.03, 0.016, pl(0xe9c46a, 0.4), SHX + 0.04, SHY + 0.008, MZ - 0.2, 0, 0, 0, 18); b.rbox(0.012, 0.002, 0.09, 0.001, pl(0xf6efe6, 0.6), SHX + 0.04, SHY + 0.003, MZ - 0.14);
+        [0, 1, 2].forEach((i) => b.rbox(0.014, 0.012, 0.085, 0.004, pl([0x2a2523, 0xb5654a, 0x2a2523][i], 0.4), SHX - 0.05 + i * 0.022, SHY + 0.008, MZ - 0.19, 0, 0.2 * (i - 1), 0));
+      } else { /* hộp lưỡi dao và hộp vật sắc */
+        const z = MZ - 0.2;
+        b.rbox(0.07, 0.03, 0.05, 0.004, pl(0xf4f1ea, 0.6), SHX + 0.05, SHY + 0.015, z); b.plane(0.06, 0.04, txt(128, 86, "#f4f1ea", [{ text: "LƯỠI DAO", x: 64, y: 30, size: 20, weight: 800, color: "#c9342a", align: "center" }, { text: "dùng 1 lần", x: 64, y: 60, size: 16, weight: 500, color: "#333", align: "center" }]), SHX + 0.05, SHY + 0.0306, z, -HP, 0, HP);
+        b.rbox(0.09, 0.11, 0.09, 0.012, pl(0xe8c21e, 0.45), SHX - 0.05, SHY + 0.055, z - 0.02); b.rbox(0.094, 0.02, 0.094, 0.008, pl(0xc9342a, 0.45), SHX - 0.05, SHY + 0.118, z - 0.02);
+      }
+      /* giường gội, kệ khăn và kệ dầu gội ở tường sau */
+      ctx.bed(BX, b, Z0, NU ? { body: mt.body, wood: mt.wood, pad: mt.leather } : null);
+      b.rbox(1.2, 0.03, 0.24, 0.008, mt.wood, BX + 0.25, 1.78, Z0 + 0.13);
+      for (let i = 0; i < 7; i++) b.cyl(0.055, 0.055, 0.2, m.towel, BX - 0.22 + i * 0.145, 1.85, Z0 + 0.13, HP, 0, 0, SG(14));
+      b.rbox(0.42, 0.03, 0.2, 0.008, mt.wood, BX - 0.62, 0.92, Z0 + 0.11);
+      [[-0.75, NU ? 0xa9b8a4 : 0x2f6b63], [-0.63, 0xe8e4da], [-0.51, NU ? 0xb5654a : 0x8a3b2a]].forEach(([dx, hex]) => { b.lathe([[0, 0], [0.036, 0], [0.038, 0.01], [0.038, 0.13], [0.02, 0.16], [0.012, 0.19], [0, 0.19]], pl(hex, 0.3), BX + dx, 0.935, Z0 + 0.11, SG(18)); b.rbox(0.014, 0.035, 0.04, 0.004, pl(0x16181b, 0.5), BX + dx, 1.135, Z0 + 0.12); });
+      /* bảng gói hoặc bảng giá, tranh */
+      b.rbox(0.62, 0.78, 0.03, 0.006, m.frame, WX + 0.75, 1.7, Z0 + 0.02, 0, 0, 0, NS); b.plane(0.56, 0.72, priceBoard, WX + 0.75, 1.7, Z0 + 0.037);
+      if (NU) { b.rbox(0.5, 0.64, 0.03, 0.006, mt.wood, WX + 1.55, 1.75, Z0 + 0.02, 0, 0, 0, NS); b.plane(0.44, 0.58, artTex, WX + 1.55, 1.75, Z0 + 0.037); }
+      /* tủ dọc tường phải: tủ hấp khăn, khay đồ uống */
+      const KX = XR - 0.26, KZ = OZ + 0.95;
+      b.rbox(0.46, 0.86, 1.5, 0.02, mt.body, KX, 0.43, KZ); b.rbox(0.5, 0.035, 1.56, 0.012, NU ? mt.wood : m.top, KX, 0.878, KZ);
+      for (let i = 0; i < 3; i++) { b.rbox(0.012, 0.74, 0.46, 0.004, mt.wood, KX - 0.236, 0.43, KZ - 0.5 + i * 0.5, 0, 0, 0, NS); b.rbox(0.012, 0.012, 0.1, 0.004, mt.metal, KX - 0.246, 0.7, KZ - 0.5 + i * 0.5, 0, 0, 0, NS); }
+      b.rbox(0.34, 0.3, 0.4, 0.02, M.steel, KX + 0.03, 1.046, KZ - 0.48); b.rbox(0.012, 0.22, 0.32, 0.01, pl(0x16181b, 0.2), KX - 0.142, 1.046, KZ - 0.48); b.sph(0.008, emis(0xff7a3a, 2.5), KX - 0.146, 1.17, KZ - 0.32);
+      b.plane(0.3, 0.07, txt(300, 70, NU ? "#f6efe6" : "#1d2c44", [{ text: "KHĂN NÓNG · mỗi khách một khăn", x: 150, y: 36, size: 18, weight: 700, color: NU ? "#b5654a" : "#c9ced3", align: "center" }]), KX - 0.149, 1.24, KZ - 0.48, 0, -HP, 0);
+      { const t = b.at(KX, 0.896, KZ + 0.38, 0); t.rbox(0.3, 0.014, 0.42, 0.006, mt.wood, 0, 0.007, 0); t.lathe([[0, 0], [0.05, 0], [0.058, 0.03], [0.058, 0.08], [0.04, 0.11], [0.02, 0.118], [0, 0.118]], NU ? M.ceramic : pl(0x1b1d20, 0.3), 0.02, 0.014, -0.1, SG(20)); t.cyl(0.006, 0.01, 0.06, NU ? M.ceramic : pl(0x1b1d20, 0.3), 0.02, 0.07, -0.03, 0.9, 0, 0, 8); [[-0.06, 0.06], [0.06, 0.1], [-0.02, 0.15]].forEach(([x, z]) => t.geo(K.cupGeo("glass"), M.cupGlass, x, 0.014, z, 0, 0, 0, 0.8, 0.8, 0.8, NS)); }
+      b.plane(1.1, 0.26, txt(660, 156, NU ? "#f1e9df" : "#ece4d4", NU ? [{ text: "HIÊN TƠ", x: 330, y: 64, size: 74, weight: 600, color: "#b5654a", align: "center" }, { text: "nói thật về tóc chị · một giá trọn gói", x: 330, y: 124, size: 24, weight: 500, color: "#6b5a50", align: "center" }] : [{ text: "KÉO BẠC · PHÒNG RIÊNG", x: 330, y: 64, size: 46, weight: 800, color: "#1d2c44", align: "center" }, { text: "một giờ, một thợ, một khách", x: 330, y: 122, size: 24, weight: 500, color: "#5a5048", align: "center" }]), XR - 0.012, 2.05, KZ, 0, -HP, 0);
+      /* tường cửa: cửa gỗ, móc áo hoặc cửa sổ */
+      const DXx = OX + 1.35;
+      b.rbox(0.92, 2.1, 0.05, 0.008, mt.wood, DXx, 1.05, Z1 - 0.03); b.rbox(1.04, 0.06, 0.07, 0.008, m.frame, DXx, 2.13, Z1 - 0.035, 0, 0, 0, NS); [-0.5, 0.5].forEach((s) => b.rbox(0.06, 2.16, 0.07, 0.008, m.frame, DXx + s, 1.08, Z1 - 0.035, 0, 0, 0, NS));
+      b.rbox(0.03, 0.14, 0.03, 0.012, M.chrome, DXx - 0.36, 1.02, Z1 - 0.08, 0, 0, 0, NS);
+      if (NU) {
+        b.rbox(1.9, 0.06, 0.08, 0.008, mt.wood, OX - 0.85, 2.3, Z1 - 0.04, 0, 0, 0, NS); b.rbox(1.9, 0.06, 0.12, 0.008, mt.wood, OX - 0.85, 0.82, Z1 - 0.06, 0, 0, 0, NS);
+        [-0.95, 0, 0.95].forEach((s) => b.rbox(0.05, 1.5, 0.08, 0.008, mt.wood, OX - 0.85 + s, 1.56, Z1 - 0.04, 0, 0, 0, NS));
+        b.geo(new THREE.PlaneGeometry(1.86, 1.44), new THREE.MeshBasicMaterial({ map: winTex, toneMapped: false }), OX - 0.85, 1.56, Z1 - 0.02, 0, PI, 0, 1, 1, 1, NS);
+      } else {
+        b.rbox(0.9, 0.08, 0.03, 0.008, mt.wood, OX - 0.2, 1.75, Z1 - 0.02, 0, 0, 0, NS); [-0.3, 0, 0.3].forEach((s) => { b.cyl(0.008, 0.008, 0.07, mt.metal, OX - 0.2 + s, 1.75, Z1 - 0.065, HP, 0, 0, 8); b.sph(0.014, mt.metal, OX - 0.2 + s, 1.75, Z1 - 0.1); });
+        for (let i = 0; i < 26; i++) b.rbox(0.05, 1.0, 0.02, 0.004, m.walnutV, WX + 0.1 + i * 0.085, 0.5, Z1 - 0.012, 0, 0, 0, NS);
+      }
+      /* xe đẩy cạnh ghế (salon nữ): khay ống uốn, chai thuốc, chén kem */
+      if (NU) {
+        const t = b.at(CX + 0.32, 0, MZ - 1.28, 0), TY = 0.86;
+        [0.3, 0.58, TY - 0.015].forEach((y) => t.rbox(0.5, 0.025, 0.36, 0.01, mt.wood, 0, y, 0));
+        [[-0.23, -0.16], [0.23, -0.16], [-0.23, 0.16], [0.23, 0.16]].forEach(([x, z]) => { t.cyl(0.011, 0.011, TY, mt.metal, x, TY / 2, z, 0, 0, 0, 8); t.cyl(0.028, 0.028, 0.02, pl(0x2a2523, 0.5), x, 0.03, z, HP, 0, 0, 10); });
+        t.rbox(0.26, 0.02, 0.2, 0.006, pl(0xf3eee6, 0.5), -0.1, TY + 0.01, 0.04);
+        for (let i = 0; i < 12; i++) t.cyl(0.011, 0.011, 0.07, pl([0xe58fa0, 0x8fb7d6, 0xe9c46a][i % 3], 0.45), -0.2 + (i % 6) * 0.04, TY + 0.031, -0.02 + Math.floor(i / 6) * 0.09, HP, 0, 0, 10);
+        t.lathe([[0, 0], [0.03, 0], [0.033, 0.01], [0.033, 0.12], [0.014, 0.15], [0.01, 0.18], [0, 0.18]], pl(0xf3eee6, 0.3), 0.16, TY, -0.08, SG(18)); t.rbox(0.05, 0.03, 0.004, 0.001, pl(0xb5654a, 0.5), 0.16, TY + 0.07, -0.046);
+        t.lathe([[0, 0], [0.04, 0], [0.058, 0.035], [0.06, 0.05], [0.054, 0.05], [0.038, 0.012], [0, 0.012]], pl(0x2a2523, 0.35), 0.15, TY, 0.09, SG(20)); t.rbox(0.016, 0.008, 0.16, 0.003, pl(0x2a2523, 0.4), 0.17, TY + 0.055, 0.07, 0.3, 0.5, 0);
+        t.cyl(0.035, 0.035, 0.06, M.paper, -0.12, 0.62, 0, HP, 0, 0, 14); t.rbox(0.16, 0.05, 0.12, 0.01, m.towel, 0.1, 0.62, 0.02);
+      }
+    };
+    const SB = K.batch(), MB = K.batch(), AOB = K.batch();
+    build(SB, 0); build(MB, 1);
+    const ao2 = (x, z, w, d) => AOB.plane(w * 1.25, d * 1.25, aoMat, x, 0.0015, z, -HP, 0, 0);
+    ao2(CX, MZ, 0.7, 0.7); ao2(BX, Z0 + 1.95, 0.72, 1.6); ao2(XR - 0.26, OZ + 0.95, 0.46, 1.5); ao2(SHX, MZ - 0.45, 0.3, 0.44); if (NU) ao2(CX + 0.32, MZ - 1.28, 0.5, 0.36);
+    SB.build(G, { minCast: 200 }); MB.build(MG, { noShadow: true }); AOB.build(G, { noShadow: true, noReceive: true, order: 1 });
+    const glass = K.mesh(new THREE.PlaneGeometry(MIRW, MIRY1 - MIRY0), K.std({ color: 0xc8d6e0, roughness: 0.02, metalness: 0.9, transparent: true, opacity: 0.1, depthWrite: false, envMapIntensity: 0.5 }), MXm + 0.004, (MIRY0 + MIRY1) / 2, MZ, G, { noShadow: true });
+    glass.rotation.y = HP; glass.renderOrder = 6;
+    if (NU) K.plant(1.3, G, OX - 1.75, Z1 - 0.4, "tree"); else K.plant(0.9, G, XR - 0.3, Z0 + 0.35, "blade");
+
+    /* ---------- đèn ---------- */
+    key.position.set(CX + 1.3, RH - 0.08, MZ + 0.6); key.target.position.set(CX - 0.3, 0.9, MZ - 0.1); key.intensity *= NU ? 0.62 : 0.8;
+    const lamp = (g, x, y, z, col, p, dist) => { const l = new THREE.PointLight(col, p, dist, 1.7); l.position.set(x, y, z); g.add(l); return l; };
+    pair((g) => lamp(g, OX + 0.3, RH - 0.5, OZ + 0.3, NU ? 0xfff4e6 : 0xffdcb0, NU ? 4.2 : 4.5, 7.5));
+    lamp(G, WX + 0.6, 1.9, MZ, NU ? 0xfff0e0 : 0xffdcb0, NU ? 1.6 : 2.0, 4);
+    if (!low) lamp(G, BX - 0.3, 2.3, Z0 + 1.0, NU ? 0xfff4e6 : 0xffe2c0, NU ? 2.2 : 2.6, 5);
+
+    /* ---------- máy tính bảng hồ sơ ---------- */
+    const tabTex = K.canvasTex(512, 384, (g) => { g.fillStyle = "#0e1420"; g.fillRect(0, 0, 512, 384); });
+    const tabMat = new THREE.MeshBasicMaterial({ map: tabTex, toneMapped: false });
+    pair((g) => { const s = K.mesh(new THREE.PlaneGeometry(0.232, 0.162), tabMat, 0, 0, 0, g, { noShadow: true }); s.position.copy(V(0, 0.1215, -0.0098).applyMatrix4(K.matrix(SHX + 0.02, SHY, MZ + 0.5, HP - 0.25))); s.rotation.order = "YXZ"; s.rotation.y = HP - 0.25; s.rotation.x = -0.3; return s; });
+    const TB = NU ? { bg: "#fbf6ee", bar: "#b5654a", ink: "#3b2f2a", sub: "#7a675c", ok: "#4f8a5b", warn: "#c98a2b", card: "#f1e6d8" } : { bg: "#0e1420", bar: "#1d2c44", ink: "#ecebe7", sub: "#aab3c0", ok: "#7fd49a", warn: "#ffd27a", card: "#151c2a" };
+    const drawTab = (mode, n) => {
+      const g = tabTex.image.getContext("2d"), w = 512, h = 384;
+      const T = (s, x, y, size, color, weight, align) => { g.font = `${weight || 600} ${size}px ${FONT}`; g.fillStyle = color || TB.ink; g.textAlign = align || "left"; g.textBaseline = "middle"; g.fillText(s, x, y); };
+      const head = (s) => { g.fillStyle = TB.bar; g.fillRect(0, 0, w, 58); T(s, 20, 30, 24, NU ? "#fbf6ee" : "#ecebe7", 800); };
+      const rows = (rs, y0, dy) => rs.forEach((r, i) => { const y = y0 + i * (dy || 54); g.fillStyle = TB.card; g.fillRect(14, y - 22, w - 28, (dy || 54) - 8); T(r[0], 26, y, 20, TB.sub, 600); T(r[1], 190, y, 21, r[2] || TB.ink, 700); });
+      g.fillStyle = TB.bg; g.fillRect(0, 0, w, h);
+      if (mode === "karte") {
+        head(NU ? "Hồ sơ tóc · chị Vy · 14:00" : "Hồ sơ khách · anh Quân · 19:00");
+        rows(NU ? [["Ảnh mẫu", "Xoăn sóng lơi, ngang vai"], ["Lịch sử", "Nhuộm nâu 5 tháng trước", TB.warn], ["Tóc hiện tại", "Dài ngang ngực, ngọn khô"], ["Sau lượt này", "Có hẹn lúc 18:00", TB.warn], ["Lần trước", "Khách mới"]]
+          : [["Gói", "Phòng riêng 60 phút"], ["Lần trước", "Hai bên 3 phân, trên 6 phân"], ["Da đầu", "Dễ đỏ, nước ấm vừa", TB.warn], ["Đồ uống", "Trà nóng, không đường"], ["Ghi chú", "Thích yên tĩnh lúc cắt", TB.warn]], 92);
+      } else if (mode === "quote") {
+        head("Phiếu báo giá · mức M"); rows([["Uốn sóng lơi", "1.150.000"], ["Cắt tạo dáng", "đã gồm"], ["Hấp phục hồi", "300.000"], ["Tổng tiền", "1.450.000 đ", TB.ok], ["Tổng giờ", "khoảng 3 giờ · xong 17:00", TB.ok]], 92);
+        if (n) { g.fillStyle = TB.ok; g.fillRect(14, 340, w - 28, 34); T("Khách đã bấm đồng ý", w / 2, 357, 20, "#fff", 800, "center"); }
+      } else if (mode === "formula") {
+        head("Công thức uốn · chị Vy"); rows([["Cỡ ống", "Hồng 20 · Xanh 24"], ["Thuốc uốn", "Loại dịu cho tóc đã nhuộm"], ["Gia nhiệt", (n || 20) + " phút"], ["Tháo thử", n >= 21 ? "Đã thử · nếp đủ" : "ở phút thứ 10", n >= 21 ? TB.ok : TB.warn], ["Thuốc dập", n >= 21 ? "Đã thoa" : "chờ"]], 92);
+      } else if (mode === "saved") {
+        head(NU ? "Hồ sơ tóc · chị Vy" : "Hồ sơ khách · anh Quân");
+        rows(NU ? [["Hôm nay", "Uốn sóng lơi, cắt 12 phân"], ["Ảnh", "Đã lưu, khách đồng ý", TB.ok], ["Dặn khách", "48 giờ không gội"], ["Sửa nếp", "Miễn phí tới 23/12", TB.ok], ["Hẹn lại", "Sau 4 tháng"]]
+          : [["Hôm nay", "Hai bên 3 phân, trên 5 phân"], ["Cạo", "Khăn nóng, lưỡi mới"], ["Sản phẩm", "Sáp mờ, lượng hạt bắp"], ["Khách dặn", "Lần sau giữ mai dài hơn", TB.warn], ["Hẹn lại", "Thứ Bảy 16/01 · 19:00", TB.ok]], 92);
+      } else if (mode === "write") {
+        head(NU ? "Ghi hồ sơ" : "Ghi hồ sơ sau lượt"); rows([["Kiểu", "…"], ["Số đo", "…"], ["Sản phẩm", "…"], ["Khách dặn", "…"]], 100, 62);
+      } else { T(NU ? "HIÊN TƠ" : "KÉO BẠC", 256, 160, 60, NU ? "#b5654a" : "#c9ced3", NU ? 600 : 800, "center"); T("chạm để mở hồ sơ", 256, 222, 22, TB.sub, 500, "center"); }
+      tabTex.needsUpdate = true;
+    };
+    drawTab("idle");
+    /* đồng hồ trên tường cạnh gương: số phút hấp, gia nhiệt hoặc phút còn lại của gói */
+    const timerTex = K.canvasTex(256, 128, (g) => { g.fillStyle = "#0e1420"; g.fillRect(0, 0, 256, 128); });
+    const drawTimer = (label, min, state) => {
+      const g = timerTex.image.getContext("2d"), col = state === "late" ? "#ff5a4a" : state === "warn" ? "#ffd27a" : "#7fd49a";
+      g.fillStyle = "#0e1420"; g.fillRect(0, 0, 256, 128); g.textAlign = "left"; g.textBaseline = "middle";
+      g.font = `700 20px ${FONT}`; g.fillStyle = "#aab3c0"; g.fillText(state === "idle" ? (NU ? "MÁY HẤP · TẮT" : "PHÒNG RIÊNG") : String(label || ""), 14, 26);
+      g.font = `800 56px ${FONT}`; g.fillStyle = state === "idle" ? "#3a4558" : col; g.fillText(state === "idle" ? "--:--" : String(min) + " phút", 14, 82);
+      timerTex.needsUpdate = true;
+    };
+    drawTimer("", 0, "idle");
+    { const s = K.mesh(new THREE.PlaneGeometry(0.25, 0.125), new THREE.MeshBasicMaterial({ map: timerTex, toneMapped: false }), WX + 0.037, 2.08, MZ + 0.82, G, { noShadow: true }); s.rotation.y = HP; }
+
+    /* ---------- khách: một người ngồi ghế, một người đứng ở cửa hoặc nằm gội; mỗi người có một bản trong gương ---------- */
+    const LOOK = NU
+      ? { gender: "f", age: "young", skin: 0xe8c2a2, build: -0.2, top: "blouse", shirt: 0xe9e4da, bottom: "trousers", pants: 0x3a3f4a, dress: false, hair: 0x2a1a12, h: 0.97, bag: null, glasses: false, helmet: null, cap: null, activity: "idle", hairStyle: "longPart", hairAlts: ["wetLong", "wetLob", "puffLob", "wetShort", "curlLob"] }
+      : { gender: "m", age: "young", skin: 0xe0b48f, build: 0, top: "shirt", shirt: 0xd9c7a8, pants: 0x2a3340, hair: 0x17120f, h: 1, bag: null, glasses: false, helmet: null, cap: null, activity: "idle", hairStyle: "shag", hairAlts: ["wet", "wetShort", "side"] };
+    const into = (g, p) => { g.add(p); return p; };
+    const sitters = pair((g) => { const p = into(g, mkPerson(Object.assign({ sit: true }, LOOK))); p.position.set(CX, SEAT, MZ); p.rotation.y = -HP; p.userData.baseY = SEAT; p.visible = false; return p; });
+    const bodies = pair((g) => { const p = into(g, mkPerson(Object.assign({ idle: "hang", sleeves: "short" }, LOOK))); p.visible = false; return p; });
+    const capes = sitters.map((p) => { const c = ctx.mkCape(p, mt.cape); c.visible = false; return c; });
+    let hairNow = LOOK.hairStyle, hairWet = false, rodsN = 0;
+    const applyHair = () => { const st = rodsN > 0 ? "wetShort" : hairNow, wet = rodsN > 0 ? true : hairWet; sitters.concat(bodies).forEach((p) => p.userData.setHair(st, wet)); };
+    const DOOR = V(OX + 1.2, 0, Z1 - 0.75);
+    const setGuest = (a) => {
+      const sit = a === "sit", lie = a === "lie", door = a === "door";
+      show(sitters, sit);
+      bodies.forEach((p) => { p.visible = lie || door; if (lie) { p.position.set(BX, 0.635, Z0 + 2.42); p.rotation.set(-HP + 0.07, 0, 0); p.userData.baseY = 0.635; } else { p.position.copy(DOOR); p.rotation.set(0, PI + 0.5, 0); p.userData.baseY = 0; } });
+    };
+    /* đầu của khách ngồi: lấy khung bao của tóc ngắn trong hệ toạ độ của đầu để đặt ống uốn, khăn nóng */
+    const headBox = (p) => { const geo = p.userData.hairs.wetShort.geometry; geo.computeBoundingBox(); return geo.boundingBox.clone(); };
+    const HB = headBox(sitters[0]), HC = HB.getCenter(new THREE.Vector3()), HR = HB.getSize(new THREE.Vector3()).multiplyScalar(0.5);
+    /* ống uốn: ba đợt quấn (gáy và sau, hai bên, đỉnh đầu) */
+    const rodSets = sitters.map((p) => {
+      if (!NU) return [];
+      const head = p.userData.head, cols = [0xe58fa0, 0x8fb7d6, 0xe9c46a], sets = [K.batch(), K.batch(), K.batch()];
+      const Q = new THREE.Quaternion(), E = new THREE.Euler(), X = new THREE.Vector3(0, 1, 0), d = new THREE.Vector3(), tg = new THREE.Vector3();
+      const rod = (set, th, ph, i) => {
+        d.set(Math.sin(th), Math.cos(th) * Math.cos(ph), -Math.cos(th) * Math.sin(ph));
+        tg.set(Math.cos(th), -Math.sin(th) * Math.cos(ph), Math.sin(th) * Math.sin(ph)).normalize();
+        Q.setFromUnitVectors(X, tg); E.setFromQuaternion(Q);
+        const x = HC.x + d.x * (HR.x + 0.006), y = HC.y + 0.012 + d.y * (HR.y + 0.004), z = HC.z + d.z * (HR.z + 0.006);
+        sets[set].cyl(0.0125, 0.0125, 0.05, pl(cols[i % 3], 0.45), x, y, z, E.x, E.y, E.z, 10, { keep: true });
+        sets[set].cyl(0.0135, 0.0135, 0.008, pl(0xf6efe6, 0.6), x + tg.x * 0.027, y + tg.y * 0.027, z + tg.z * 0.027, E.x, E.y, E.z, 10, { keep: true });
+        sets[set].cyl(0.0135, 0.0135, 0.008, pl(0xf6efe6, 0.6), x - tg.x * 0.027, y - tg.y * 0.027, z - tg.z * 0.027, E.x, E.y, E.z, 10, { keep: true });
+      };
+      [0.75, 1.1, 1.45, 1.8].forEach((ph, i) => rod(0, 0, ph, i));
+      [-1, 1].forEach((s) => [0.25, 0.7, 1.15, 1.6].forEach((ph, i) => rod(1, s * 0.95, ph, i + 1)));
+      [-0.55, -0.15, 0.3].forEach((ph, i) => rod(2, 0, ph, i + 2));
+      [-1, 1].forEach((s) => [-0.2, 0.25].forEach((ph, i) => rod(2, s * 0.5, ph, i)));
+      return sets.map((b) => { const g = new THREE.Group(); b.build(g, { noShadow: true }); g.visible = false; head.add(g); return g; });
+    });
+    const setRods = (n) => { rodsN = n; rodSets.forEach((sets) => sets.forEach((g, i) => (g.visible = i < n))); applyHair(); };
+    /* khăn nóng quấn quanh mặt (phòng riêng) */
+    const hotTowels = sitters.map((p) => { if (NU) return null; const t = K.mesh(new THREE.CylinderGeometry(HR.x + 0.016, HR.x + 0.02, 0.12, SG(20), 1, true, -1.9, 3.8), K.pbr(P.fabric(256, "#f1efe8"), { roughness: 0.95, side: THREE.DoubleSide }, { tri: 0.14, bump: 1 }), HC.x, HC.y - HR.y + 0.012, HC.z + 0.012, p.userData.head, { noShadow: true }); t.scale.z = (HR.z + 0.03) / (HR.x + 0.02); t.visible = false; return t; });
+    /* đồ ở bồn gội */
+    const foam = pair((g) => { const f = new THREE.Group(), fm = K.std({ color: 0xfbfcfd, roughness: 0.95 }); [[0, 0.83, -0.07, 0.055], [0.05, 0.845, -0.03, 0.048], [-0.05, 0.845, -0.035, 0.05], [0, 0.86, 0.01, 0.045], [0.065, 0.8, -0.075, 0.042], [-0.065, 0.8, -0.08, 0.045], [0.02, 0.87, -0.03, 0.036]].forEach(([x, y, z, r]) => K.mesh(new THREE.SphereGeometry(r, SG(12), SG(8)), fm, BX + x, y, Z0 + 0.87 + z, f, { noShadow: true })); g.add(f); return f; });
+    const water = pair((g) => K.mesh(new THREE.CylinderGeometry(0.006, 0.012, 0.2, 8), K.std({ color: 0xcfe8f4, roughness: 0.05, transparent: true, opacity: 0.55 }), BX + 0.08, 0.87, BASZ - 0.02, g, { noShadow: true }));
+    let wOn = false; anim.push((dt, t) => { if (wOn) water.forEach((w) => (w.scale.x = w.scale.z = 1 + Math.sin(t * 40) * 0.15)); });
+    /* tóc vụn trên sàn: tiệm nữ là những lọn dài */
+    const clipTex = K.canvasTex(256, 256, (g, w, h) => { g.clearRect(0, 0, w, h); g.strokeStyle = NU ? "rgba(58,36,24,.8)" : "rgba(24,18,14,.85)"; g.lineCap = "round"; const n = NU ? 150 : 520; for (let i = 0; i < n; i++) { const a = Math.random() * 6.3, r = Math.pow(Math.random(), 0.7) * 100, x = w / 2 + Math.cos(a) * r, y = h / 2 + Math.sin(a) * r, l = NU ? 16 + Math.random() * 22 : 3 + Math.random() * 9, b = Math.random() * 6.3; g.lineWidth = NU ? 0.7 + Math.random() * 0.9 : 0.8 + Math.random() * 1.2; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + Math.cos(b) * l * 0.5 + (NU ? Math.sin(b * 3) * 12 : 2), y + Math.sin(b) * l * 0.5 + (NU ? Math.cos(b * 5) * 12 : 0), x + Math.cos(b) * l, y + Math.sin(b) * l); g.stroke(); } });
+    const clipMat = new THREE.MeshBasicMaterial({ map: clipTex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 });
+    const clips = [[CX + 0.3, MZ + 0.3, 0.55], [CX + 0.15, MZ - 0.35, 0.6], [CX + 0.5, MZ - 0.02, 0.7]].map(([x, z, s], i) => pair((g) => { const c = K.mesh(new THREE.PlaneGeometry(s, s), clipMat, x, 0.003 + i * 0.0006, z, g, { noShadow: true }); c.rotation.x = -HP; c.rotation.z = i * 1.3; c.renderOrder = 2; return c; }));
+    /* áo choàng treo móc, áo khoác của khách, tách trà */
+    const hookCape = pair((g) => { const c = new THREE.Group(), b = K.batch(); b.lathe([[0.012, 0.62], [0.03, 0.6], [0.07, 0.4], [0.1, 0.15], [0.115, 0]], mt.cape, 0, 0, 0, SG(18)); b.build(c, { noShadow: true }); c.position.set(WX + 0.12, 1.06, MZ - 0.78); c.scale.set(0.6, 1, 1.5); g.add(c); return c; });
+    const coat = pair((g) => { const c = new THREE.Group(), b = K.batch(), cm = K.pbr(P.fabric(256, NU ? "#c9b79d" : "#3a3f4a"), { roughness: 0.9 }, { tri: 0.12, bump: 0.6 }); b.lathe([[0.0, 0.72], [0.05, 0.71], [0.17, 0.66], [0.2, 0.6], [0.16, 0.36], [0.17, 0.02], [0.0, 0.0]], cm, 0, 0, 0, SG(18)); b.rbox(0.07, 0.5, 0.07, 0.03, cm, -0.19, 0.38, 0, 0, 0, 0.12); b.rbox(0.07, 0.5, 0.07, 0.03, cm, 0.19, 0.38, 0, 0, 0, -0.12); b.build(c, { noShadow: true }); if (NU) { c.position.set(XR - 0.09, 1.0, OZ - 0.35); c.rotation.y = HP; } else c.position.set(OX - 0.2, 1.04, Z1 - 0.1); c.scale.set(1, 1, 0.34); g.add(c); return c; });
+    const tea = pair((g) => { const c = new THREE.Group(), b = K.batch(); b.cyl(0.05, 0.04, 0.008, M.ceramic, 0, 0.004, 0, 0, 0, 0, 20); b.lathe([[0, 0.008], [0.026, 0.008], [0.036, 0.05], [0.036, 0.056], [0.032, 0.056], [0.024, 0.014], [0, 0.014]], M.ceramic, 0, 0, 0, SG(20)); b.cyl(0.03, 0.03, 0.002, pl(0x9a5a2a, 0.2), 0, 0.046, 0, 0, 0, 0, 16); b.build(c, { noShadow: true }); c.position.set(SHX + 0.03, SHY, MZ + 0.7); g.add(c); return c; });
+    /* máy hấp treo trần: chụp hạ xuống trùm đầu khách; có hơi khi hấp, có vòng đỏ khi gia nhiệt */
+    const HOOD_UP = 2.42, HOOD_DN = 1.455;
+    const glowMat = emis(0xff6a2a, 0.2, 0x2a1a14), steamMat = new THREE.SpriteMaterial({ map: K.softTex, color: 0xffffff, transparent: true, opacity: 0.0, depthWrite: false });
+    const hoods = pair((g, mir) => {
+      const c = new THREE.Group(), b = K.batch();
+      b.cyl(0.018, 0.018, 1.6, M.chrome, 0, 0.92, 0, 0, 0, 0, 12); b.cyl(0.05, 0.05, 0.06, pl(0xf3eee6, 0.4), 0, 0.14, 0, 0, 0, 0, 16);
+      b.lathe([[0.245, 0], [0.25, 0.01], [0.235, 0.07], [0.17, 0.115], [0.06, 0.13], [0, 0.13]], K.std({ color: 0xf3eee6, roughness: 0.35, side: THREE.DoubleSide }), 0, 0, 0, SG(32));
+      b.torus(0.2, 0.012, glowMat, 0, 0.03, 0, HP, 0, 0); b.rbox(0.09, 0.05, 0.03, 0.01, pl(0x2a2523, 0.4), 0, 0.06, 0.24); b.sph(0.007, emis(0x7fd49a, 2), 0.02, 0.07, 0.257);
+      b.build(c, { noShadow: true });
+      const puffs = []; for (let i = 0; i < (low ? 4 : 7); i++) { const s = new THREE.Sprite(steamMat); s.userData.ph = i / 7; s.scale.set(0.16, 0.16, 1); c.add(s); puffs.push(s); }
+      c.userData.puffs = puffs; c.position.set(CX, HOOD_UP, MZ); c.visible = NU; g.add(c); return c;
+    });
+    let hoodY = HOOD_UP, hoodTo = HOOD_UP, hoodMode = "0";
+    anim.push((dt, t) => {
+      if (!NU) return;
+      hoodY += (hoodTo - hoodY) * Math.min(1, dt * 6);
+      const steam = hoodMode === "steam" && Math.abs(hoodY - HOOD_DN) < 0.05;
+      steamMat.opacity += ((steam ? 0.34 : 0) - steamMat.opacity) * Math.min(1, dt * 2);
+      glowMat.emissiveIntensity += ((hoodMode === "heat" ? 2.6 : hoodMode === "steam" ? 0.5 : 0.1) - glowMat.emissiveIntensity) * Math.min(1, dt * 2);
+      hoods.forEach((c) => { c.position.y = hoodY; c.userData.puffs.forEach((s) => { const k = (t * 0.22 + s.userData.ph) % 1, a = s.userData.ph * 6.3 * 2.4; s.position.set(Math.cos(a) * (0.2 + k * 0.1), -0.02 + k * 0.42, Math.sin(a) * (0.2 + k * 0.1)); const sc = 0.12 + k * 0.22; s.scale.set(sc, sc, 1); }); });
+    });
+    /* phụ tá của salon nữ */
+    const asst = pair((g) => { if (!NU) return null; const p = into(g, mkPerson({ gender: "f", age: "young", skin: 0xe6bfa0, build: 0, apron: 0xb5654a, shirt: 0xf3eee6, pants: 0x3a3f4a, hair: 0x17120f, hairStyle: "bunLow", h: 0.97, bag: null, glasses: false, activity: "pos" })); p.visible = false; return p; });
+    const setAsst = (a) => asst.forEach((p) => { if (!p) return; p.visible = a !== "0"; if (a === "bed") { p.position.set(BX + 0.6, 0, Z0 + 1.1); p.rotation.y = -HP; } else { p.position.set(OX + 1.45, 0, OZ + 0.3); p.rotation.y = -HP - 0.5; } });
+
+    /* ---------- trạm ---------- */
+    const I = NU
+      ? { tab: "inv-06", tools: "inv-12", cape: "inv-05", dryer: "inv-19", hm: "inv-21", chair: "inv-11", floor: "inv-25", bed: "inv-09", soap: "inv-10", towel: "inv-10", drink: "inv-18", door: "inv-04", coat: "inv-04", hood: "inv-14", timer: "inv-14", cream: "inv-13", rods: "inv-15", lotion: "inv-16", cotton: "inv-17", tape: "inv-07", care: "inv-20", board: "inv-08", asst: "inv-18" }
+      : { tab: "inv-32", tools: "inv-16", cape: "inv-18", dryer: "inv-19", hm: "inv-15", chair: "inv-15", floor: "inv-29", bed: "inv-31", soap: "inv-12", towel: "inv-34", drink: "inv-33", door: "inv-31", coat: "inv-33", blade: "inv-17", wax: "inv-19", board: "inv-31", timer: "inv-31" };
+    const HEAD = V(CX - 0.02, 1.3, MZ);
+    station("sd-tablet", { label: "Máy tính bảng hồ sơ khách", inv: I.tab, focus: V(SHX + 0.03, SHY + 0.13, MZ + 0.5), stand: SIDE, radius: 0.2, reach: 2.2 });
+    station("sd-tools", { label: NU ? "Khay kéo, lược, kẹp" : "Khay kéo, lược, tông đơ", inv: I.tools, focus: V(SHX + 0.01, SHY + 0.04, MZ + 0.12), stand: SIDE, radius: 0.2, reach: 2.2 });
+    station("sd-cape", { label: "Áo choàng treo cạnh gương", inv: I.cape, focus: V(WX + 0.12, 1.4, MZ - 0.78), stand: SIDE2, radius: 0.2, reach: 2.2 });
+    station("sd-dryer", { label: NU ? "Máy sấy có đầu tản" : "Máy sấy", inv: I.dryer, focus: V(SHX + 0.14, SHY - 0.06, MZ + 0.7), stand: SIDE, radius: 0.2, reach: 2.0 });
+    station("sd-handmirror", { label: "Gương cầm tay", inv: I.hm, focus: V(SHX - 0.03, SHY + 0.14, MZ - 0.02), stand: SIDE, radius: 0.14, reach: 2.2 });
+    station("sd-jars", { label: NU ? "Dưỡng xả khô và tinh dầu" : "Lọ sáp trên kệ", inv: NU ? I.care : I.wax, focus: V(SHX + 0.05, SHY + 0.04, MZ - 0.35), stand: SIDE2, radius: 0.16, reach: 2.2 });
+    station("sd-timer", { label: NU ? "Đồng hồ của máy hấp" : "Màn hình nhỏ của phòng", inv: I.timer, focus: V(WX + 0.04, 2.08, MZ + 0.82), stand: SIDE, radius: 0.2, reach: 2.6 });
+    station("sd-guest", { label: "Khách ngồi ghế", inv: I.chair, focus: HEAD.clone(), stand: AISLE, radius: 0.24, reach: 2.2 });
+    station("sd-cut-b", { label: "Gáy và phía sau", inv: I.tools, focus: V(CX + 0.08, 1.26, MZ), stand: AISLE, radius: 0.2, reach: 2.0 });
+    station("sd-cut-r", { label: "Bên phải của khách", inv: I.tools, focus: V(CX, 1.3, MZ + 0.09), stand: RSTAND, radius: 0.2, reach: 2.0 });
+    station("sd-cut-l", { label: "Bên trái của khách", inv: I.tools, focus: V(CX, 1.3, MZ - 0.09), stand: LSTAND, radius: 0.2, reach: 2.0 });
+    station("sd-cut-t", { label: "Đỉnh đầu", inv: I.tools, focus: V(CX - 0.03, 1.4, MZ), stand: AISLE, radius: 0.2, reach: 2.0 });
+    station("sd-face", { label: NU ? "Ngọn tóc trước mặt khách" : "Mặt và râu", inv: NU ? I.chair : I.blade, focus: V(CX - 0.1, 1.24, MZ), stand: SIDE, radius: 0.2, reach: 2.0 });
+    station("sd-shoulders", { label: "Vai và gáy khách", inv: I.chair, focus: V(CX + 0.06, 1.12, MZ), stand: AISLE, radius: 0.24, reach: 2.0 });
+    station("sd-floor", { label: "Tóc rụng quanh ghế", inv: I.floor, focus: V(CX + 0.45, 0.02, MZ + 0.35), stand: AISLE, radius: 0.3, reach: 2.4 });
+    station("sd-bed", { label: "Đầu khách trong bồn gội", inv: I.bed, focus: V(BX, 0.9, BASZ + 0.22), stand: NU ? { x: OX + 0.6, z: Z0 + 1.7 } : WASH, radius: 0.26, reach: 2.6 });
+    station("sd-tap", { label: "Vòi sen của bồn", inv: I.bed, focus: V(BX + 0.1, 1.02, BASZ - 0.04), stand: WASH, radius: 0.16, reach: 2.2 });
+    station("sd-soap", { label: "Dầu gội và dầu xả", inv: I.soap, focus: V(BX - 0.63, 1.03, Z0 + 0.11), stand: WASH, radius: 0.2, reach: 2.2 });
+    station("sd-linen", { label: "Kệ khăn sạch", inv: I.towel, focus: V(BX + 0.25, 1.85, Z0 + 0.14), stand: WASH, radius: 0.36, reach: 2.6 });
+    station("sd-towelcab", { label: "Tủ hấp khăn nóng", inv: I.towel, focus: V(XR - 0.4, 1.05, OZ + 0.47), stand: MID, radius: 0.26, reach: 2.6 });
+    station("sd-drinks", { label: "Khay đồ uống", inv: I.drink, focus: V(XR - 0.28, 0.98, OZ + 1.33), stand: MID, radius: 0.24, reach: 2.6 });
+    station("sd-door", { label: "Cửa phòng", inv: I.door, focus: V(OX + 1.2, 1.35, Z1 - 0.5), stand: { x: OX + 0.55, z: OZ + 1.3 }, radius: 0.4, reach: 2.6 });
+    station("sd-coat", { label: NU ? "Áo khoác của khách" : "Móc treo áo", inv: I.coat, focus: NU ? V(XR - 0.14, 1.5, OZ - 0.35) : V(OX - 0.2, 1.6, Z1 - 0.12), stand: { x: OX + 0.2, z: OZ + 1.3 }, radius: 0.3, reach: 2.8 });
+    station("sd-board", { label: NU ? "Bảng giá theo độ dài tóc" : "Bảng gói Phòng riêng", inv: I.board, focus: V(WX + 0.75, 1.7, Z0 + 0.04), stand: { x: CX + 0.6, z: MZ - 0.9 }, radius: 0.4, reach: 3.0 });
+    if (NU) {
+      const TXX = CX + 0.32, TZZ = MZ - 1.28;
+      station("sd-hood", { label: "Chụp máy hấp", inv: I.hood, focus: V(CX, 1.62, MZ), stand: AISLE, radius: 0.26, reach: 2.4, dyn: true });
+      station("sd-rods", { label: "Khay ống uốn", inv: I.rods, focus: V(TXX - 0.1, 0.92, TZZ + 0.03), stand: LSTAND, radius: 0.18, reach: 2.2 });
+      station("sd-lotion", { label: "Chai thuốc uốn và thuốc dập", inv: I.lotion, focus: V(TXX + 0.16, 0.96, TZZ - 0.08), stand: LSTAND, radius: 0.14, reach: 2.2 });
+      station("sd-cream", { label: "Chén kem phục hồi", inv: I.cream, focus: V(TXX + 0.15, 0.9, TZZ + 0.09), stand: LSTAND, radius: 0.14, reach: 2.2 });
+      station("sd-cotton", { label: "Bông viền chân tóc", inv: I.cotton, focus: V(TXX - 0.12, 0.64, TZZ), stand: LSTAND, radius: 0.16, reach: 2.2 });
+      station("sd-tape", { label: "Thước dây", inv: I.tape, focus: V(SHX + 0.04, SHY + 0.03, MZ - 0.2), stand: SIDE2, radius: 0.14, reach: 2.2 });
+      station("sd-ends", { label: "Ngọn tóc của khách", inv: I.chair, focus: V(CX + 0.1, 1.02, MZ), stand: AISLE, radius: 0.22, reach: 2.0 });
+      station("sd-asst", { label: "Phụ tá", inv: I.asst, focus: V(OX + 1.45, 1.45, OZ + 0.3), stand: { x: OX + 0.6, z: OZ + 0.2 }, radius: 0.34, reach: 2.6 });
+    } else {
+      station("sd-blade", { label: "Lưỡi dao mới và hộp vật sắc", inv: I.blade, focus: V(SHX, SHY + 0.06, MZ - 0.2), stand: SIDE2, radius: 0.18, reach: 2.2 });
+    }
+
+    const zone = { rects: [{ minX: CX + 0.4, maxX: OX + 0.75, minZ: Z0 + 0.75, maxZ: Z1 - 0.55 }, { minX: CX - 0.6, maxX: CX + 0.5, minZ: MZ + 0.52, maxZ: MZ + 0.8 }, { minX: CX - 0.6, maxX: CX + 0.5, minZ: MZ - 0.8, maxZ: MZ - 0.52 }], spawn: { x: AISLE.x, z: MZ, yaw: HP } };
+    zones.studio = zone; ctx.soloZone = zone;
+    ctx.soloShowcase = { pos: V(OX + 1.1, 1.9, OZ + 1.5), look: V(CX - 0.4, 1.1, MZ - 0.1) };
+
+    /* ---------- hook ---------- */
+    fx.sdGuest = (a) => setGuest(a || "0");
+    fx.sdHair = (a, b) => { hairNow = a || LOOK.hairStyle; hairWet = b === "wet"; applyHair(); };
+    fx.sdCape = (a) => { const on = a !== "0"; show(capes, on); show(hookCape, !on); };
+    fx.sdClips = (a) => { const n = Number(a) || 0; clips.forEach((c, i) => show(c, i < n)); };
+    fx.sdTab = (a, b) => drawTab(a, Number(b) || 0);
+    fx.sdTimer = (a, b) => { const s = String(a || "").split("|"); drawTimer(s[1] || "", s[0], b || "ok"); };
+    fx.sdWater = (a) => { wOn = a !== "0"; show(water, wOn); };
+    fx.sdFoam = (a) => show(foam, a !== "0");
+    fx.sdTowel = (a) => show(hotTowels, a !== "0");
+    fx.sdRods = (a) => setRods(Number(a) || 0);
+    fx.sdHood = (a) => { hoodMode = a || "0"; hoodTo = hoodMode === "0" ? HOOD_UP : HOOD_DN; };
+    fx.sdTea = (a) => show(tea, a !== "0");
+    fx.sdCoat = (a) => show(coat, a !== "0");
+    fx.sdAsst = (a) => setAsst(a || "0");
+    const reset = () => { hairNow = LOOK.hairStyle; hairWet = false; rodsN = 0; setRods(0); setGuest("0"); show(capes, false); show(hookCape, true); clips.forEach((c) => show(c, false)); drawTab("idle"); drawTimer("", 0, "idle"); wOn = false; show(water, false); show(foam, false); show(hotTowels, false); hoodMode = "0"; hoodTo = hoodY = HOOD_UP; show(tea, false); show(coat, false); setAsst("0"); };
+    resets.push(reset); reset();
   });
 })();
 
@@ -14794,8 +15198,8 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     const CX = -W + 1.3;                         /* tâm ghế theo x */
     const CZ = [-2.7, -1.2, 0.3, 1.8];           /* bốn ghế dọc tường trái */
     const ME = 1;                                /* ghế của người chơi */
-    const chair = (z, leather, x, ry) => {
-      const c = B.at(x == null ? CX : x, 0, z, ry == null ? -HP : ry);
+    const chair = (z, leather, x, ry, b0, o) => {
+      const c = (b0 || B).at(x == null ? CX : x, 0, z, ry == null ? -HP : ry);
       c.lathe([[0, 0], [0.3, 0], [0.315, 0.012], [0.3, 0.03], [0.12, 0.05], [0.075, 0.075], [0.07, 0.1], [0, 0.1]], M.chrome, 0, 0, 0, SG(40));
       c.cyl(0.05, 0.055, 0.3, M.chrome, 0, 0.25, 0, 0, 0, 0, SG(20));
       c.cyl(0.085, 0.085, 0.07, m.frame, 0, 0.42, 0, 0, 0, 0, SG(20));
@@ -14803,9 +15207,8 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       c.rbox(0.54, 0.11, 0.52, 0.045, leather, 0, 0.5, 0.02);
       c.rbox(0.5, 0.03, 0.5, 0.012, m.frame, 0, 0.44, 0.02);
       c.rbox(0.5, 0.62, 0.1, 0.045, leather, 0, 0.86, -0.27, -0.14, 0, 0);
-      c.rbox(0.46, 0.56, 0.02, 0.008, m.frame, 0, 0.86, -0.325, -0.14, 0, 0);
-      c.rbox(0.26, 0.15, 0.08, 0.035, leather, 0, 1.27, -0.345, -0.1, 0, 0);
-      c.rbox(0.03, 0.14, 0.012, 0.004, M.chrome, 0, 1.16, -0.35, -0.1, 0, 0);
+      c.rbox(0.46, 0.56, 0.02, 0.008, (o && o.back) || m.frame, 0, 0.86, -0.325, -0.14, 0, 0);
+      if (!(o && o.noHead)) { c.rbox(0.26, 0.15, 0.08, 0.035, leather, 0, 1.27, -0.345, -0.1, 0, 0); c.rbox(0.03, 0.14, 0.012, 0.004, M.chrome, 0, 1.16, -0.35, -0.1, 0, 0); }
       [-1, 1].forEach((s) => {
         c.rbox(0.075, 0.05, 0.4, 0.02, leather, s * 0.31, 0.72, 0);
         c.tube([[s * 0.31, 0.7, 0.17], [s * 0.315, 0.6, 0.2], [s * 0.28, 0.48, 0.16]], 0.014, M.chrome, 10, 8);
@@ -14814,7 +15217,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       c.tube([[-0.16, 0.44, 0.27], [-0.17, 0.3, 0.44], [-0.17, 0.2, 0.52]], 0.013, M.chrome, 10, 8);
       c.tube([[0.16, 0.44, 0.27], [0.17, 0.3, 0.44], [0.17, 0.2, 0.52]], 0.013, M.chrome, 10, 8);
       c.rbox(0.4, 0.02, 0.2, 0.008, M.steel, 0, 0.19, 0.56, 0.25, 0, 0);
-      if (x == null) ao(CX, 0, z, 0.7, 0.7);
+      if (x == null && !b0) ao(CX, 0, z, 0.7, 0.7);
     };
     CZ.forEach((z, i) => chair(z, i % 2 ? m.leather : m.leatherNavy));
 
@@ -15012,20 +15415,21 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     const clips = [[CX + 0.3, MZ + 0.35, 0.7], [CX + 0.1, MZ - 0.4, 0.8], [CX + 0.5, MZ - 0.05, 0.9]].map(([x, z, s], i) => { const c = K.mesh(new THREE.PlaneGeometry(s, s), clipMat, x, 0.003 + i * 0.0006, z, root, { noShadow: true }); c.rotation.x = -HP; c.rotation.z = i * 1.3; c.visible = false; c.renderOrder = 2; return c; });
 
     /* ---------- khu gội: hai giường nằm, bồn sứ, kệ khăn ---------- */
-    const bed = (x) => {
-      const b = B.at(x, 0, -D + 1.85, 0);
-      b.rbox(0.66, 0.36, 1.5, 0.03, m.carcass, 0, 0.2, 0.1); b.rbox(0.7, 0.03, 1.56, 0.012, m.walnut, 0, 0.39, 0.1);
-      b.rbox(0.64, 0.12, 1.1, 0.05, m.leatherNavy, 0, 0.47, 0.32); b.rbox(0.64, 0.12, 0.42, 0.05, m.leatherNavy, 0, 0.52, -0.45, -0.22, 0, 0);
-      b.rbox(0.56, 0.62, 0.5, 0.04, m.carcass, 0, 0.31, -0.98);
+    const bed = (x, b0, zb, o) => {
+      const mBody = (o && o.body) || m.carcass, mWood = (o && o.wood) || m.walnut, mPad = (o && o.pad) || m.leatherNavy;
+      const b = (b0 || B).at(x, 0, (zb == null ? -D : zb) + 1.85, 0);
+      b.rbox(0.66, 0.36, 1.5, 0.03, mBody, 0, 0.2, 0.1); b.rbox(0.7, 0.03, 1.56, 0.012, mWood, 0, 0.39, 0.1);
+      b.rbox(0.64, 0.12, 1.1, 0.05, mPad, 0, 0.47, 0.32); b.rbox(0.64, 0.12, 0.42, 0.05, mPad, 0, 0.52, -0.45, -0.22, 0, 0);
+      b.rbox(0.56, 0.62, 0.5, 0.04, mBody, 0, 0.31, -0.98);
       b.lathe([[0, 0.02], [0.2, 0.02], [0.27, 0.08], [0.3, 0.2], [0.31, 0.22], [0.3, 0.235], [0.275, 0.22], [0.245, 0.1], [0.18, 0.05], [0, 0.045]], M.ceramic, 0, 0.6, -0.98, SG(36));
       b.rbox(0.2, 0.05, 0.1, 0.03, pl(0x16181b, 0.6), 0, 0.82, -0.74);
       b.tube([[0.2, 0.84, -1.16], [0.2, 1.02, -1.16], [0.14, 1.08, -1.08], [0.08, 1.0, -1.0]], 0.012, M.chrome, 16, 8); b.cyl(0.022, 0.02, 0.05, M.chrome, 0.08, 0.985, -1.0, 0.5, 0, 0, 12);
       b.cyl(0.018, 0.018, 0.04, M.chrome, 0.26, 0.86, -1.16, 0, 0, 0, 10);
       b.rbox(0.3, 0.05, 0.3, 0.02, m.towel, 0, 0.56, 0.55);
-      ao(x, 0, -D + 1.95, 0.72, 1.6);
+      if (!b0) ao(x, 0, -D + 1.95, 0.72, 1.6);
     };
     const BEDX = [1.35, 3.25];
-    BEDX.forEach(bed);
+    BEDX.forEach((x) => bed(x));
     {
       /* kệ khăn cuộn và tủ hấp khăn nóng trên tường sau */
       [1.75, 2.15].forEach((y) => B.rbox(1.5, 0.03, 0.26, 0.008, m.oak, 2.3, y, -D + 0.14));
@@ -15154,22 +15558,26 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       return g;
     })();
     const collarGeo = new THREE.CylinderGeometry(0.074, 0.08, 0.034, SG(24), 1, true);
-    const mkCape = (parent) => { const c = new THREE.Group(); K.mesh(capeGeo, m.cape, 0, 0, 0, c, { noShadow: false }); K.mesh(collarGeo, m.collar, 0, 1.148, -0.045, c, { noShadow: true }); parent.add(c); return c; };
-    const seatGuest = (z, o) => { const p = mkPerson(Object.assign({ sit: true, gender: "m", bag: null, glasses: false, activity: "idle" }, o)); p.position.set(CX, SEAT, z); p.rotation.y = -HP; p.userData.baseY = SEAT; mkCape(p); return p; };
+    const mkCape = (parent, mat) => { const c = new THREE.Group(); K.mesh(capeGeo, mat || m.cape, 0, 0, 0, c, { noShadow: false }); K.mesh(collarGeo, m.collar, 0, 1.148, -0.045, c, { noShadow: true }); parent.add(c); return c; };
+    const seatGuest = (z, o) => { const p = mkPerson(Object.assign({ sit: true, gender: "m", bag: null, glasses: false, activity: "idle" }, z === MZ ? { skin: 0xe0b48f, build: 0, top: "shirt" } : null, o)); p.position.set(CX, SEAT, z); p.rotation.y = -HP; p.userData.baseY = SEAT; mkCape(p); return p; };
     /* khách của người chơi: bản tóc dài (trước khi cắt) và bản tóc gọn (sau khi cắt) */
-    const guestBefore = seatGuest(MZ, { hairStyle: "mop", age: "young", shirt: 0xd9c7a8 });
+    /* tóc ướt: ép sát, sẫm màu và bóng nước. Dùng cho khách vừa gội và khách đang nằm gội. */
+    const wetHair = (p) => { p.traverse((o) => { if (o.name === "hair") { const mt = o.material.clone(); mt.color.multiplyScalar(0.55); mt.roughness = 0.14; mt.envMapIntensity = 1.6; if (mt.bumpMap) mt.bumpScale = 2.2; o.material = mt; } }); return p; };
+    /* ba trạng thái tóc của khách ở ghế: ướt và dài (vừa gội xong), ướt và ngắn (cắt xong, chưa sấy), khô và vào nếp (sấy xong) */
+    const guestBefore = wetHair(seatGuest(MZ, { hairStyle: "wet", age: "young", shirt: 0xd9c7a8 }));
+    const guestDamp = wetHair(seatGuest(MZ, { hairStyle: "wetShort", age: "young", shirt: 0xd9c7a8 }));
     const guestAfter = seatGuest(MZ, { hairStyle: "side", age: "young", shirt: 0xd9c7a8 });
     /* bóng của khách trong gương: hai bản đối xứng, bật tắt cùng bản thật */
     const twin = (o) => { const p = seatGuest(MZ, o); p.position.x = RX(CX); p.rotation.y = HP; return p; };
-    const twinBefore = twin({ hairStyle: "mop", age: "young", shirt: 0xd9c7a8 }), twinAfter = twin({ hairStyle: "side", age: "young", shirt: 0xd9c7a8 });
+    const twinBefore = wetHair(twin({ hairStyle: "wet", age: "young", shirt: 0xd9c7a8 })), twinDamp = wetHair(twin({ hairStyle: "wetShort", age: "young", shirt: 0xd9c7a8 })), twinAfter = twin({ hairStyle: "side", age: "young", shirt: 0xd9c7a8 });
     const lastOf = (p) => p.children[p.children.length - 1];
-    const capeMe = [guestBefore, guestAfter, twinBefore, twinAfter].map(lastOf);
-    const showGuest = (on) => { guestBefore.visible = twinBefore.visible = on && !cutDone; guestAfter.visible = twinAfter.visible = on && cutDone; };
+    const capeMe = [guestBefore, guestDamp, guestAfter, twinBefore, twinDamp, twinAfter].map(lastOf);
+    const showGuest = (on) => { guestOn = on; guestBefore.visible = twinBefore.visible = on && !cutDone; guestDamp.visible = twinDamp.visible = on && cutDone && !dryDone; guestAfter.visible = twinAfter.visible = on && cutDone && dryDone; };
     /* khách đi từ khu gội tới ghế */
-    const walker = mkPerson({ gender: "m", hairStyle: "mop", age: "young", shirt: 0xd9c7a8, bag: null, activity: "idle", idle: "hang" });
+    const walker = wetHair(mkPerson({ gender: "m", hairStyle: "wet", age: "young", shirt: 0xd9c7a8, bag: null, activity: "idle", idle: "hang" }));
     const walkFrom = V(0.9, 0, -0.6), walkTo = V(CX + 0.55, 0, MZ + 0.1);
     walker.position.copy(walkFrom); walker.visible = false;
-    let walkOn = 0, cutDone = false;
+    let walkOn = 0, cutDone = false, dryDone = true, guestOn = false;
     showGuest(false);
     anim.push((dt) => {
       if (!walkOn) return;
@@ -15203,7 +15611,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       stylist: { rects: [{ minX: -3.3, maxX: -1.7, minZ: MZ - 1.0, maxZ: MZ + 1.0 }, { minX: -4.3, maxX: -3.2, minZ: MZ + 0.52, maxZ: MZ + 0.8 }, { minX: -4.3, maxX: -3.2, minZ: MZ - 0.8, maxZ: MZ - 0.52 }], spawn: { x: AISLE.x, z: MZ, yaw: HP } },
     };
     const resets = [];
-    const ctx = { K, THREE, root, V, W, D, H, station, stations, anim, fx, zones, staff, resets, B, AO, OUT, m, M, pl, txt, screenMat, basic, emis, ao, mkPerson, people, queue, waiters, rr, rnd, SG, low, high, opts: opts || {} };
+    const ctx = { chair, bed, toolTray, jar, sprayBottle, mkCape, key, SEAT, SHY, wetHair, K, THREE, root, V, W, D, H, station, stations, anim, fx, zones, staff, resets, B, AO, OUT, m, M, pl, txt, screenMat, basic, emis, ao, mkPerson, people, queue, waiters, rr, rnd, SG, low, high, opts: opts || {} };
     ((window.POV3D.venueExt && window.POV3D.venueExt.salon) || []).forEach((ext) => { try { ext(ctx); } catch (e) { if (window.console) console.error("[pov3d] venue ext", e); (window.__pov && window.__pov.errors || []).push({ module: "venue-ext", message: String(e && e.message || e) }); } });
     B.build(root, { minCast: 200 });
     OUT.build(street, { noShadow: true });
@@ -15221,17 +15629,22 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       /* khách của ghế 2: 0 ẩn, walk đi từ khu gội tới, 1 ngồi sẵn */
       stGuest(a) { if (a === "walk") { walker.position.copy(walkFrom); walker.visible = true; walkOn = 1; showGuest(false); } else { walkOn = 0; walker.visible = false; showGuest(a !== "0"); } },
       stCape(a) { const on = a !== "0"; capeMe.forEach((c) => (c.visible = on)); hookCape.visible = !on; },
-      stCut(a) { const on = guestBefore.visible || guestAfter.visible; cutDone = a !== "0"; if (on) showGuest(true); },
+      /* stCut:1 = cắt xong và tóc đã khô; stCut:wet = cắt xong, tóc còn ướt; stDry:1 = sấy xong */
+      stCut(a) { cutDone = a !== "0"; dryDone = a !== "wet"; if (guestOn) showGuest(true); },
+      stDry(a) { dryDone = a !== "0"; if (guestOn) showGuest(true); },
       stClips(a) { const n = Number(a) || 0; clips.forEach((c, i) => (c.visible = i < n)); },
       stTimer(a, b) { drawTimer(a, b || "ok"); },
       stTab(a, b) { drawTab(a, Number(b) || 0); },
       stLate(a) { lateMin = Number(a) || 0; drawQueue(queueN, lateMin); },
       role(actor) { Object.keys(staff).forEach((k) => { staff[k].visible = k !== actor; }); },
-      resetExt() { cutDone = false; lateMin = 0; walkOn = 0; walker.visible = false; showGuest(false); capeMe.forEach((c) => (c.visible = false)); hookCape.visible = true; clips.forEach((c) => (c.visible = false)); drawTimer(34, "idle"); drawTab("idle"); resets.forEach((f) => f()); },
+      resetExt() { cutDone = false; dryDone = true; guestOn = false; lateMin = 0; walkOn = 0; walker.visible = false; showGuest(false); capeMe.forEach((c) => (c.visible = false)); hookCape.visible = true; clips.forEach((c) => (c.visible = false)); drawTimer(34, "idle"); drawTab("idle"); resets.forEach((f) => f()); },
     });
     capeMe.forEach((c) => (c.visible = false));
 
+    /* bản đồ phòng riêng (phongrieng, nu): chỉ dựng căn phòng của phần mở rộng, phần tiệm chính ẩn đi */
+    const solo = ctx.solo || null;
     function update(dt, t) {
+      if (solo) for (const c of root.children) if (c.visible && c !== solo && !c.isHemisphereLight && c !== key && c !== key.target) c.visible = false;
       for (const a of anim) a(dt, t);
       K.people.update(dt, t);
       for (const p of plants) { const f = p.userData.foliage, s = p.userData.sway; if (f) { f.rotation.z = Math.sin(t * 0.8 + s) * 0.01; f.rotation.x = Math.sin(t * 0.6 + s * 1.7) * 0.008; } }
@@ -15261,10 +15674,10 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       id: "salon",
       root, stations, fx, update, envTex,
       background: 0x2b3350,
-      bounds: zones.stylist.rects[0], zones,
-      spawn: zones.stylist.spawn,
+      bounds: (ctx.soloZone || zones.stylist).rects[0], zones,
+      spawn: (ctx.soloZone || zones.stylist).spawn,
       eye: 1.6,
-      showcase: { pos: V(1.6, 2.0, 2.6), look: V(-3.4, 1.1, -1.0) },
+      showcase: ctx.soloShowcase || { pos: V(1.6, 2.0, 2.6), look: V(-3.4, 1.1, -1.0) },
     };
   };
 })();
